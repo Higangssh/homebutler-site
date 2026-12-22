@@ -7,34 +7,39 @@ const fadeUp = {
   transition: { duration: 0.6 },
 };
 
+// inventory scan and inventory export, without the System line and with the
+// repeated Mermaid nodes left out.
 const INVENTORY_OUTPUT = `🏠 Home Network
    Server  demo-lab (10.10.0.12)
-   Summary ✅ 6 running · ⚪ 1 stopped · 🌍 3 public ports · 🔒 9 local ports
+   Summary ✅ 2 running · ⚪ 1 stopped · 🌍 2 public ports · 🔒 1 local ports
 
-📦 Containers (7)
+📦 Containers (3)
+   ├─ ✅ app-api · running
+   │  ├─ image example/app-api:latest
+   │  └─ exposes :8080 → 8080/tcp
    ├─ ✅ monitor · running
-   ├─ ✅ media-app · running
-   └─ ✅ app-api · running
-      ├─ image example/app-api:latest
-      └─ exposes :8080 → 8080/tcp
+   │  └─ image example/monitor:1
+   └─ ⚪ media-app · stopped
+      └─ image example/media-app:2
 
-🌐 App Ports (3)
+🌐 App Ports (1)
    └─ 🌍 :8080/tcp · app-api
 
-🧩 System Ports (9)
-   ├─ 🔒 :22/tcp · sshd
+🧩 System Ports (2)
+   ├─ 🌍 :22/tcp · sshd
    └─ 🔒 :9100/tcp · metrics-agent`;
 
 const MERMAID_OUTPUT = `graph TD
   home["🏠 Home Network"] --> demo_lab["🖥 demo-lab<br/>10.10.0.12"]
-  demo_lab --> api["📦 app-api<br/>running"]
-  demo_lab --> port["🌍 :8080/tcp<br/>app-api"]
-  api -. exposes .-> port`;
+  demo_lab --> c0["📦 app-api<br/>running"]
+  demo_lab --> p0["🌍 :8080/tcp<br/>app-api"]
+  c0 -. exposes .-> p0
+  …`;
 
 const HIGHLIGHTS = [
   {
     title: "Know what is exposed",
-    text: "Public and local ports are separated, so risky listeners stand out immediately.",
+    text: "Each port is marked public or local, and --filter exposed lists only the ones on every interface.",
   },
   {
     title: "Connect ports to containers",
@@ -62,8 +67,8 @@ export default function InventoryTopology() {
             Then fix it.
           </h2>
           <p className="text-[#a1a1aa] text-lg max-w-2xl mx-auto">
-            Before alerts, backups, or AI actions, homebutler builds a readable map
-            of servers, containers, app ports, and system listeners.
+            One command draws a readable map of a server: its containers, app
+            ports, and system listeners.
           </p>
         </motion.div>
 

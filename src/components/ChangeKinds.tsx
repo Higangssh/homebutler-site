@@ -30,13 +30,13 @@ const KINDS = [
     kind: "image",
     color: "#f59e0b",
     means: "Same container, different image.",
-    after: "pulling a new tag",
+    after: "a pull that moves the tag off a running container",
   },
   {
     kind: "state",
     color: "#f59e0b",
-    means: "Same container, running where it was stopped, or the reverse.",
-    after: "a crash, or bringing something back up",
+    means: "Same container, running where it was stopped, or the reverse; or a process that keeps restarting.",
+    after: "a crash, a crash loop, or bringing something back up",
   },
   {
     kind: "port",

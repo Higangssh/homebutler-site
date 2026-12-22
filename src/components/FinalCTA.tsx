@@ -18,7 +18,7 @@ export default function FinalCTA() {
             Ready to take control?
           </h2>
           <p className="text-[#a1a1aa] text-lg mb-10 max-w-xl mx-auto">
-            One binary. Your entire homelab. Start in 30 seconds.
+            The first report takes a baseline. The next says what changed.
           </p>
 
           <div className="flex justify-center gap-4 flex-wrap">
