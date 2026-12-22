@@ -3,7 +3,7 @@
 ## 프로젝트 정보
 - **제품**: homebutler — single-binary homelab management CLI + MCP server
 - **GitHub**: https://github.com/Higangssh/homebutler
-- **현재**: v0.35.2, Go, 15개 앱 설치, MCP 44개 도구 (읽기/쓰기/파괴 등급)
+- **현재**: 무엇을 하는 제품인지는 제품 저장소의 README와 docs가 말한다. MCP 도구는 읽기/쓰기/파괴 등급이다.
 - **주의**: 이 문서에 수치를 적으면 낡는다. 스타 수처럼 매일 바뀌는 값은 적지 않는다.
 - **대상**: 셀프호스팅 개발자, 홈랩 운영자, DevOps
 
@@ -13,7 +13,7 @@
 - **차별점**: 
   - Single binary, zero dependencies
   - AI-native (MCP built-in)
-  - Self-healing (alerts → auto-fix)
+  - 에이전트에게 일을 맡겨도 되게 한다: 등급으로 제한하고, 채팅에서는 사람이 승인하고, 한 일을 적는다
   - Backup drill (prove your backups work)
 
 ## 디자인 원칙 (Evil Martians 100 dev tool 연구 기반)
@@ -24,7 +24,6 @@
 - **터미널 시뮬레이션 애니메이션** — homebutler 명령어가 실시간으로 실행되는 것처럼 보이는 가짜 터미널
   - `homebutler status` → 서버 상태 출력
   - `homebutler backup drill --all` → drill 결과 출력
-  - `homebutler alerts --watch` → self-healing 실행
   - 이런 것들이 순차적으로 재생되는 시뮬레이션
 - CTA 2개: "Install" (primary) + "View on GitHub" (secondary)
 
@@ -33,15 +32,15 @@
 - "Works with" 로고: Claude, ChatGPT, Cursor, Terminal
 
 ### Feature Blocks (4~6개)
-1. **Self-Healing** — "서버 죽으면 알려주고 살려놓음"
-   - alerts YAML 코드 스니펫
-   - 시뮬레이션: 디스크 가득 → prune → resolved
+1. **승인하는 재시작** — "죽은 이유와 바뀐 것을 알려 주고, 사람이 승인해야 재시작한다"
+   - 텔레그램 채팅: 알림 → Restart → Approve
+   - prune이나 스스로 고치는 에이전트는 제품에 없다. 사이트에도 쓰지 않는다
 
 2. **Backup Drill** — "백업이 진짜 되는지 증명"
    - drill 출력 예시 (✅ DRILL PASSED)
    - 격리 환경 다이어그램
 
-3. **One-Command Install** — "15개 앱, 한 줄로 설치"
+3. **One-Command Install** — "앱을 한 줄로 설치"
    - `homebutler install uptime-kuma` 시뮬레이션
    - 지원 앱 아이콘 그리드
 

@@ -56,15 +56,19 @@ function methods(version: string): Method[] {
     note: "Installs the MCP server for AI agents as homebutler-mcp, not the homebutler CLI.",
   },
   {
+    // The same command as the README's Quick Start. The token is not optional:
+    // the image refuses to serve without one.
     id: "docker",
     label: "Docker",
     command:
-      "docker run -v ~/.config/homebutler:/config -v ~/.ssh:/root/.ssh:ro ghcr.io/higangssh/homebutler",
+      'docker run -d --name homebutler -p 8080:8080 -v ~/.config/homebutler:/config -v homebutler-state:/root/.homebutler -v ~/.ssh:/root/.ssh:ro -e HOMEBUTLER_TOKEN="$(openssl rand -hex 16)" ghcr.io/higangssh/homebutler',
+    note: "The hub that reaches your machines over SSH. It opens at http://localhost:8080 and asks for the token, which this prints: docker exec homebutler printenv HOMEBUTLER_TOKEN",
   },
     {
       id: "go",
       label: "Go",
       command: `go install github.com/Higangssh/homebutler@${version}`,
+      note: "Without the web dashboard; the release binaries ship it.",
     },
   ];
 }

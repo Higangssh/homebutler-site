@@ -2,46 +2,52 @@ import { motion } from "framer-motion";
 import TerminalSim from "./TerminalSim";
 
 
+// Every line below is one the command prints, colour aside. The report leaves
+// out Current Status and the install its closing hints, to fit the box.
 const HERO_SCENES = [
   {
     command: "homebutler report",
     output: [
-      { text: "", delay: 200 },
-      { text: "{primary:🏠 Homebutler Report} — homelab", delay: 200 },
-      { text: "{dim:compared with the snapshot from 2026-09-03T21:40:11Z}", delay: 220 },
-      { text: "", delay: 100 },
-      { text: "{primary:── Needs Attention ──}", delay: 200 },
+      { text: "🏠 {primary:Homebutler Report — homelab}", delay: 300 },
       {
-        text: "⚠️  Port :8080/tcp is answered by gitea now, and was not at the last report",
+        text: "   {dim:2026-09-04T09:14:03Z  ·  compared with 2026-09-03T21:40:11Z}",
+        delay: 220,
+      },
+      { text: "", delay: 100 },
+      { text: "{primary:── Needs Attention ─────────────}", delay: 200 },
+      {
+        text: "   ⚠️  {amber:Port :8080/tcp is answered by gitea now, and was not at the last report}",
         delay: 260,
       },
       { text: "", delay: 100 },
-      { text: "{primary:── Notable Changes ──}", delay: 200 },
-      { text: "{red:gone} vaultwarden {dim:— was running}", delay: 180 },
-      { text: "{green:new} gitea {dim:— now running}", delay: 180 },
+      { text: "{primary:── Notable Changes ─────────────}", delay: 200 },
+      { text: "   {red:gone}      vaultwarden  {dim:was running}", delay: 180 },
+      { text: "   {green:new}       gitea        {dim:now running}", delay: 180 },
       {
-        text: "{amber:replaced} nginx {dim:— recreated, 7d4a91f0aa11 → 91be0322bb22}",
+        text: "   {amber:replaced}  nginx        {dim:recreated, 7d4a91f0aa11 → 91be0322bb22}",
         delay: 180,
       },
-      { text: "{amber:port} :8080/tcp {dim:— vaultwarden → gitea}", delay: 180 },
-      { text: "{amber:disk} / {dim:— +2.4 GB since last report}", delay: 180 },
+      { text: "   {amber:port}      :8080/tcp    {dim:vaultwarden → gitea}", delay: 180 },
+      { text: "   {amber:disk}      /            {dim:+2.4 GB since last report}", delay: 180 },
       { text: "", delay: 100 },
-      { text: "{primary:── Suggested Actions ──}", delay: 200 },
-      { text: "→ Verify :8080/tcp should be answering from gitea.", delay: 200 },
+      { text: "{primary:── Suggested Actions ───────────}", delay: 200 },
+      { text: "   → Verify :8080/tcp should be answering from gitea.", delay: 200 },
     ],
   },
   {
     command: "homebutler install uptime-kuma",
     output: [
-      { text: "", delay: 200 },
-      { text: "  Checking Docker...       {green:OK}", delay: 300 },
-      { text: "  Checking port 3001...    {green:available}", delay: 200 },
-      { text: "  Pulling uptime-kuma:1...", delay: 500 },
-      { text: "  Generating docker-compose.yml...", delay: 300 },
-      { text: "  Starting container...", delay: 600 },
+      { text: "🔍 Checking prerequisites for uptime-kuma...", delay: 300 },
+      { text: "✅ All checks passed", delay: 400 },
       { text: "", delay: 100 },
+      { text: "📦 Installing uptime-kuma", delay: 200 },
+      { text: "  Port:    3001 (default: 3001)", delay: 150 },
+      { text: "  Path:    /home/you/.homebutler/apps/uptime-kuma", delay: 150 },
+      { text: "", delay: 900 },
+      { text: "✅ {green:Installation complete!}", delay: 200 },
+      { text: "🌐 Access: http://localhost:3001", delay: 150 },
       {
-        text: "  {green:uptime-kuma is running} at http://localhost:3001",
+        text: "📁 Config: /home/you/.homebutler/apps/uptime-kuma/docker-compose.yml",
         delay: 150,
       },
     ],
@@ -49,20 +55,12 @@ const HERO_SCENES = [
   {
     command: "homebutler backup drill --all",
     output: [
-      { text: "", delay: 200 },
-      { text: "  {primary:Drilling} uptime-kuma ...", delay: 400 },
-      { text: "  Integrity: {green:tar valid (847 files)}", delay: 200 },
-      { text: "  Boot:      {green:container started in 8s}", delay: 300 },
-      { text: "  Health:    {green:HTTP 200}", delay: 200 },
-      { text: "  {green:DRILL PASSED}", delay: 100 },
+      { text: "🔍 {primary:Backup Drill — all apps}", delay: 900 },
       { text: "", delay: 100 },
-      { text: "  {primary:Drilling} password-safe ...", delay: 400 },
-      { text: "  Integrity: {green:tar valid (234 files)}", delay: 200 },
-      { text: "  Boot:      {green:container started in 5s}", delay: 300 },
-      { text: "  Health:    {green:HTTP 200}", delay: 200 },
-      { text: "  {green:DRILL PASSED}", delay: 100 },
+      { text: "  uptime-kuma  ✅ {green:PASSED}  (2s)", delay: 200 },
+      { text: "  vaultwarden  ✅ {green:PASSED}  (3s)", delay: 200 },
       { text: "", delay: 100 },
-      { text: "  {green:2/2 drills passed.} Your backups work.", delay: 150 },
+      { text: "  📊 Result: 2/2 passed", delay: 150 },
     ],
   },
 ];

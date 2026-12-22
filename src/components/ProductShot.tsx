@@ -19,7 +19,7 @@ export default function ProductShot() {
           </h2>
           <p className="text-[#a1a1aa] text-lg">
             What needs attention, then what changed, then doctor — on a phone or a
-            desktop, from the binary you already have. Just{" "}
+            desktop. Just{" "}
             <code className="text-[#00ADD8] bg-[#18181b] px-1.5 py-0.5 rounded text-sm">
               homebutler serve
             </code>

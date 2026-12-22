@@ -7,34 +7,34 @@ const fadeUp = {
   transition: { duration: 0.6 },
 };
 
+// The titles, actions and commands are the ones doctor prints. It also prints
+// a line or two under each title, which are left out here.
 const DOCTOR_OUTPUT = `🩺 Homebutler Doctor — homelab
 
-⚠️  Status: WARN  · pass 9 / warn 4 / fail 1
+❌ Status: FAIL  · pass 3 / warn 4 / fail 1 / info 0
 
-⚠️  [watch] 1 target(s) on the watch list and no service installed to check them
-   Nothing is polling them, so a restart records no incident and sends no
-   notification. This checks whether a service is installed, not whether it
-   is running.
+⚠️ [docker] portainer mounts the Docker socket
+⚠️ [proxmox] Proxmox endpoint "pve1" accepts any certificate
+⚠️ [watch] 1 target(s) on the watch list and no service installed to check them
    → Install the watch service so monitoring survives logout and reboot.
    $ homebutler watch install
-
-⚠️  [notifications] Notifications are configured and switched off for watch
-⚠️  [proxmox] Proxmox endpoint "pve1" accepts any certificate
-⚠️  [docker] portainer mounts the Docker socket
-❌ [config] Config holds plaintext secrets and is readable by others (0644)`;
+⚠️ [notifications] Notifications are configured and switched off for watch
+❌ [config] Config holds plaintext secrets and is readable by others (0644)
+   → Restrict it to your account.
+   $ chmod 600 ~/.config/homebutler/config.yaml`;
 
 const CARDS = [
   {
     title: "Every finding names the next command",
-    text: "A check that tells you something is wrong and stops there has moved the problem, not solved it. --strict exits non-zero, so this runs from cron and only speaks up when the answer changed.",
+    text: "A check that tells you something is wrong and stops there has moved the problem, not solved it. --strict exits non-zero when it finds a warning or a failure, so it works from cron or CI.",
   },
   {
     title: "config validate reads what you actually wrote",
-    text: "The two ways config goes wrong are both silent: an unrecognised key is dropped without a word, and a --config path that does not exist falls back to defaults. Both are findings, with the line number.",
+    text: "The two ways config goes wrong are both silent: an unrecognised key is dropped without a word, and a --config path that does not exist falls back to defaults. Both are findings, and the key comes with its line number.",
   },
   {
     title: "Proxmox endpoints, checked with the read token",
-    text: "Each configured endpoint gets one finding from the same read-only call proxmox status makes, so the two never disagree about what a token can reach. The suggested fix names PVEAuditor, never Administrator.",
+    text: "Doctor makes the same read-only call proxmox status makes, so the two never disagree about what a token can reach. When the token lacks a permission, the suggested fix is PVEAuditor, never Administrator.",
   },
 ];
 
@@ -72,11 +72,22 @@ export default function Doctor() {
               <span className="terminal-dot bg-[#f59e0b]" />
               <span className="terminal-dot bg-[#10b981]" />
               <span className="ml-auto text-xs text-[#52525b]">
-                homebutler doctor
+                homebutler doctor, shortened
               </span>
             </div>
-            <pre className="terminal-body !min-h-0 text-xs md:text-sm leading-relaxed whitespace-pre overflow-x-auto">
-              <code className="text-[#e5e7eb]">{DOCTOR_OUTPUT}</code>
+            {/* Long lines wrap under their own text, as nothing here can be
+                read cut off at the edge of a phone. */}
+            <pre className="terminal-body !min-h-0 !text-xs leading-relaxed whitespace-pre-wrap break-words">
+              <code className="text-[#e5e7eb]">
+                {DOCTOR_OUTPUT.split("\n").map((line, i) => (
+                  <span
+                    key={i}
+                    className={`block ${line.startsWith(" ") ? "pl-[5ch] -indent-[5ch]" : "pl-[3ch] -indent-[3ch]"}`}
+                  >
+                    {line || "\u00a0"}
+                  </span>
+                ))}
+              </code>
             </pre>
           </motion.div>
 

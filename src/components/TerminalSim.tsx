@@ -109,10 +109,13 @@ export default function TerminalSim({
       <div
         ref={bodyRef}
         className={`terminal-body overflow-y-auto ${compact ? "text-xs !min-h-0 !p-4" : ""}`}
-        style={{ maxHeight: compact ? 280 : 360 }}
+        style={{ maxHeight: compact ? 320 : 360 }}
       >
         {displayLines.map((line, i) => (
-          <div key={i} className={line.color || "text-[#e5e7eb]"}>
+          <div
+            key={i}
+            className={`whitespace-pre-wrap ${line.color || "text-[#e5e7eb]"}`}
+          >
             {line.text === "" ? "\u00A0" : renderColoredLine(line.text)}
           </div>
         ))}
