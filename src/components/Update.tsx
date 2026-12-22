@@ -10,11 +10,11 @@ export default function Update() {
         </Ask>
         <div className="pair even">
           <article className="tile">
-            <h3><span className="pill warn">Cut off</span> Back on 1.32.7, with its data</h3>
+            <h3><span className="pill warn">Went back</span> Still on 1.32.7, with its data</h3>
             <Output {...undone} />
           </article>
           <article className="tile">
-            <h3><span className="pill ok">Updated</span> On 1.38.0 at the next try</h3>
+            <h3><span className="pill ok">Updated</span> Now on 1.38.0</h3>
             <Output {...updated} />
           </article>
         </div>
@@ -24,9 +24,9 @@ export default function Update() {
           <li><b>Not a backup</b> The copy is on the same disk, and only stays until the next update.</li>
         </ul>
         <p className="fine">
-          HomeButler goes back by itself. <code>--undo</code> is only for an update that was cut off. Here we killed one, on a real
-          Vaultwarden, and shortened the output. After that half minute an update stays, and you would put the copy back by hand.
-          What was saved in a version that failed is kept in a folder, not in the app.
+          A real Vaultwarden, with the output shortened. We damaged its data on purpose, so that the new version could not start.
+          After that half minute an update stays, and you would put the copy back by hand. What was saved in a version that
+          failed is kept in a folder, not in the app.
         </p>
       </div>
     </section>

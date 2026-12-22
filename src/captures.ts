@@ -2,7 +2,7 @@
 // file, and nowhere else. To change a word, run the product again and copy what
 // it says.
 //
-// From v1.15.0. Read against the code of main before 1.16.0, which still gives
+// From v1.15.0. Read against the code of v1.16.0, which still gives
 // these words for this data; not run again:
 //
 //   report    homebutler serve --demo, the "What changed" card on the Report
@@ -18,16 +18,14 @@
 //             window, the changes to other things and its closing note are left
 //             out, and the page says so.
 //
-// From a build of main before 1.16.0 on a Raspberry Pi, with a real
-// Vaultwarden. Take these again from the release:
+// From v1.16.0 on a Raspberry Pi, with a real Vaultwarden:
 //
-//   undone    homebutler update vaultwarden --undo, after an update from 1.32.7
-//             to 1.38.0 that was killed while it checked the new version. Not a
-//             rollback homebutler did by itself: there is no capture of one
-//             yet, and it would be the better sample here.
-//   updated   homebutler update vaultwarden, run again after that. Of both, the
-//             progress, the image digests and the paths are left out, and the
-//             page says so.
+//   undone    homebutler update vaultwarden, from 1.32.7 to 1.38.0. A column
+//             the new version adds was put into the database beforehand, so
+//             that its own upgrade of the data fails and it does not start.
+//   updated   homebutler update vaultwarden, the same update without that. Of
+//             both, the progress, the image digests and the paths are left
+//             out, and the page says so.
 //   backup    homebutler backup --to /bk1, before the updates. Complete.
 
 export const report = {
@@ -79,11 +77,12 @@ export const drill = {
 };
 
 export const undone = {
-  command: "homebutler update vaultwarden --undo",
+  command: "homebutler update vaultwarden",
   output: `⚠️  vaultwarden was not updated. The old version runs again, on the data from before.
-  Why:  the update of 2026-12-22 12:31:43 was cut off (checking)
+  Why:  the new version did not work: container vaultwarden keeps restarting, last with exit code 101
     runs 1.32.7
-    new  1.38.0`,
+    new  1.38.0
+  It was away for 6s, and answers its health check again.`,
 };
 
 export const updated = {
@@ -97,10 +96,10 @@ export const updated = {
 
 export const backup = {
   command: "homebutler backup --to /bk1",
-  output: `Backup complete: /bk1/backup_2026-12-22_123141.976.tar.gz
+  output: `Backup complete: /bk1/backup_2026-12-22_152518.512.tar.gz
   Services: vaultwarden
   Volumes:  1
-  Size:     9.7 KB
+  Size:     9.0 KB
   Paused:   vaultwarden for 0.1s`,
 };
 
