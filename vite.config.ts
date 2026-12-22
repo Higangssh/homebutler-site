@@ -18,7 +18,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 // build that stops is worse than a version that lags. It must stay at v1.7.0
 // or later, though: the Windows tab builds its zip URL from it, and no
 // earlier release has a Windows zip.
-const FALLBACK = "v1.15.0";
+const FALLBACK = "v1.16.0";
 
 async function latestRelease(): Promise<string> {
   try {

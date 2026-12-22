@@ -7,6 +7,7 @@ import Install from "./components/Install";
 import Limit from "./components/Limit";
 import Nav from "./components/Nav";
 import Record from "./components/Record";
+import Update from "./components/Update";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Hero />
         <Dashboard />
         <Crash />
+        <Update />
         <Backup />
         <Limit />
         <Record />
