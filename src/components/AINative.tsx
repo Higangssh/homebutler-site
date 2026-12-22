@@ -34,7 +34,7 @@ const DELEGATION = [
   },
   {
     title: "What waits for a person",
-    text: "In the Telegram chat, a model you choose answers from the same tools. Anything above read is a proposal of the exact call that runs only when you approve it. Something destructive asks twice.",
+    text: "In the Telegram chat, a model you choose answers from the same tools, and can only read until you raise max_risk. Above read, it proposes the exact call, which runs only when you approve it. Something destructive asks twice.",
   },
   {
     title: "What is written down",

@@ -99,13 +99,18 @@ export default function KillingScenarios() {
                 3 AM. nextcloud ran out of memory.
               </h3>
               <p className="text-[#a1a1aa] text-lg leading-relaxed">
-                The alert says why it died and what changed around it. Tap{" "}
-                <span className="text-[#fafafa] font-medium">Restart</span> and
-                nothing runs yet: homebutler shows the exact call and waits for
-                your{" "}
-                <span className="text-[#fafafa] font-medium">Approve</span>. Once
-                you turn it on, the chat runs inside homebutler watch, in private
-                with your own Telegram bot, for the user IDs you list.
+                The alert says why it died and what changed around it. With the
+                chat at{" "}
+                <code className="text-[#00ADD8] bg-[#18181b] px-1.5 py-0.5 rounded text-sm">
+                  max_risk: write
+                </code>{" "}
+                it carries a{" "}
+                <span className="text-[#fafafa] font-medium">Restart</span>{" "}
+                button. Tap it and nothing runs yet: homebutler shows the exact
+                call and waits for your{" "}
+                <span className="text-[#fafafa] font-medium">Approve</span>. The
+                chat is off until you turn it on, with your own Telegram bot and
+                the user IDs you list.
               </p>
             </div>
             <div className="flex justify-center">
