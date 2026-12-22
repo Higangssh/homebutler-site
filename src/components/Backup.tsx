@@ -30,8 +30,8 @@ export default function Backup() {
         </div>
         <p className="fine">
           The drill is sample data. The backup is a real one, of a very small Vaultwarden. Drills are for the apps <code>homebutler install</code> offers.
+          A restore keeps the data it replaced until you delete it.
         </p>
-        <p className="fine">A restore keeps the data it replaced until you delete it.</p>
       </div>
     </section>
   );

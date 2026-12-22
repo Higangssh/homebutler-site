@@ -2,7 +2,8 @@
 // file, and nowhere else. To change a word, run the product again and copy what
 // it says.
 //
-// From v1.15.0, and the code behind them is the same in 1.16.0:
+// From v1.15.0. Read against the code of main before 1.16.0, which still gives
+// these words for this data; not run again:
 //
 //   report    homebutler serve --demo, the "What changed" card on the Report
 //             tab. Its suggested actions are left out, and so is its button.
@@ -21,7 +22,9 @@
 // Vaultwarden. Take these again from the release:
 //
 //   undone    homebutler update vaultwarden --undo, after an update from 1.32.7
-//             to 1.38.0 that was killed while it checked the new version.
+//             to 1.38.0 that was killed while it checked the new version. Not a
+//             rollback homebutler did by itself: there is no capture of one
+//             yet, and it would be the better sample here.
 //   updated   homebutler update vaultwarden, run again after that. Of both, the
 //             progress, the image digests and the paths are left out, and the
 //             page says so.
@@ -77,8 +80,8 @@ export const drill = {
 
 export const undone = {
   command: "homebutler update vaultwarden --undo",
-  output: `Putting the old version and its data back...
-⚠️  vaultwarden was not updated. The old version runs again, on the data from before.
+  output: `⚠️  vaultwarden was not updated. The old version runs again, on the data from before.
+  Why:  the update of 2026-12-22 12:31:43 was cut off (checking)
     runs 1.32.7
     new  1.38.0`,
 };

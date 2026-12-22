@@ -165,7 +165,8 @@ section.alt { --tile: var(--tile-on-alt); --on-tile: var(--field); background: v
 .term { display: block; padding: 16px 18px; border-radius: 16px; background: var(--term); color: var(--term-text); font-family: var(--mono); font-size: 0.90625rem; line-height: 1.55; letter-spacing: 0; overflow-wrap: anywhere; }
 .term i { color: var(--term-dim); }
 .term b { color: var(--term-accent); font-weight: 500; }
-.output { white-space: pre-wrap; }
+/* Small enough on a phone that a short line of output stays one line. */
+.output { padding-inline: 16px; font-size: 0.8125rem; white-space: pre-wrap; }
 .output b { color: inherit; }
 
 .pill { flex: none; padding: 4px 12px; border-radius: 99px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; text-align: center; background: var(--field); color: var(--text-2); }
@@ -348,6 +349,8 @@ footer .links { flex-wrap: wrap; margin: 0 -7px; }
   .chat { width: 420px; margin: 0 auto; padding: 20px; }
 
   .pair { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .even .output { flex: 1; }
+  .output { padding-inline: 18px; font-size: 0.90625rem; }
   .limits { grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
 
   .limit { gap: 24px; }

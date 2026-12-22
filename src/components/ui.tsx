@@ -50,10 +50,12 @@ export function Segmented<Id extends string>({ name, legend, options, value, onC
   );
 }
 
-/** A command and what it printed, both from captures.ts. */
+/** A command and what it printed, both from captures.ts. A line may break before
+    a flag, and not after its dashes. */
 export function Output({ command, output }: { command: string; output: string }) {
+  const words = command.split(/(--\S+)/).map((w, i) => (i % 2 ? <span key={i} className="flag">{w}</span> : w));
   return (
-    <pre className="term output"><i aria-hidden="true">$ </i><b>{command}</b>{"\n"}{output}</pre>
+    <pre className="term output"><i aria-hidden="true">$ </i><b>{words}</b>{"\n"}{output}</pre>
   );
 }
 
