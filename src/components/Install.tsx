@@ -68,6 +68,7 @@ function methods(version: string): Method[] {
       id: "go",
       label: "Go",
       command: `go install github.com/Higangssh/homebutler@${version}`,
+      note: "Without the web dashboard; the release binaries ship it.",
     },
   ];
 }
