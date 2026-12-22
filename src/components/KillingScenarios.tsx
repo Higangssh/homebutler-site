@@ -64,7 +64,6 @@ const SUPPORTED_APPS = [
   "jellyfin",
   "homepage",
   "stirling-pdf",
-  "speedtest-tracker",
   "mealie",
   "pi-hole",
   "adguard-home",
