@@ -1,70 +1,71 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { DOCS, GITHUB } from "../links";
+import { Ask, Butler, Segmented } from "./ui";
 
 // Baked in at build time from the newest release — see vite.config.ts. It is
 // the starting value, not the final one: a build only happens when somebody
 // pushes to this repository, so a release shipped between two site changes
 // would leave this behind. 0.38.0 shipped and the page kept offering 0.37.0.
 declare const __HOMEBUTLER_VERSION__: string;
-import { motion } from "framer-motion";
-
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-100px" },
-  transition: { duration: 0.6 },
-};
 
 interface Method {
   id: string;
   label: string;
   command: string;
   prompt?: string;
-  note?: string;
+  next: ReactNode;
 }
+
+const REPORT = <>Then run <code>homebutler report</code>. The first run saves a snapshot, and the next one tells you what changed.</>;
 
 function methods(version: string): Method[] {
   // Release archives drop the "v" from the tag: v1.8.0 ships
   // homebutler_1.8.0_windows_amd64.zip.
-  const windowsZip = `https://github.com/Higangssh/homebutler/releases/download/${version}/homebutler_${version.replace(/^v/, "")}_windows_amd64.zip`;
+  const windowsZip = `${GITHUB}/releases/download/${version}/homebutler_${version.replace(/^v/, "")}_windows_amd64.zip`;
 
   return [
-  {
-    id: "curl",
-    label: "curl",
-    command:
-      "curl -fsSL https://raw.githubusercontent.com/Higangssh/homebutler/main/install.sh | sh",
-  },
-  {
-    id: "brew",
-    label: "Homebrew",
-    command: "brew install Higangssh/homebutler/homebutler",
-  },
-  {
-    // curl | sh and Homebrew are macOS and Linux only, and the npm package
-    // installs the MCP server, not the CLI, so Windows gets the release zip.
-    id: "windows",
-    label: "Windows",
-    prompt: "PS>",
-    command: `Invoke-WebRequest ${windowsZip} -OutFile homebutler.zip; Expand-Archive homebutler.zip -DestinationPath homebutler -Force; .\\homebutler\\homebutler.exe version`,
-  },
-  {
-    // The npm package publishes one command, homebutler-mcp, which starts the
-    // MCP server. It does not put the homebutler CLI on the PATH.
-    id: "npm",
-    label: "MCP (npm)",
-    command: "npm install -g homebutler",
-    note: "Installs the MCP server for AI agents as homebutler-mcp, not the homebutler CLI.",
-  },
-  {
-    id: "docker",
-    label: "Docker",
-    command:
-      "docker run -v ~/.config/homebutler:/config -v ~/.ssh:/root/.ssh:ro ghcr.io/higangssh/homebutler",
-  },
+    {
+      id: "curl",
+      label: "curl",
+      command: "curl -fsSL https://raw.githubusercontent.com/Higangssh/homebutler/main/install.sh | sh",
+      next: REPORT,
+    },
+    {
+      id: "brew",
+      label: "Homebrew",
+      command: "brew install Higangssh/homebutler/homebutler",
+      next: REPORT,
+    },
+    {
+      // curl | sh and Homebrew are macOS and Linux only, and the npm package
+      // installs the MCP server, not the CLI, so Windows gets the release zip.
+      id: "windows",
+      label: "Windows",
+      prompt: "PS>",
+      command: `Invoke-WebRequest ${windowsZip} -OutFile homebutler.zip; Expand-Archive homebutler.zip -DestinationPath homebutler -Force; .\\homebutler\\homebutler.exe version`,
+      next: "Best for reaching other machines over SSH. On Windows itself it cannot read ports and processes.",
+    },
+    {
+      // The npm package publishes one command, homebutler-mcp, which starts
+      // the MCP server. It does not put the homebutler CLI on the PATH.
+      id: "npm",
+      label: "MCP (npm)",
+      command: "npm install -g homebutler",
+      next: <>This is the MCP server for AI agents, started with <code>homebutler-mcp</code>. It is not the <code>homebutler</code> command.</>,
+    },
+    {
+      // The command in the product's docs/docker.md. The token is not
+      // optional: the image refuses to serve without one.
+      id: "docker",
+      label: "Docker",
+      command: 'docker run -d --name homebutler -p 8080:8080 -v ~/.config/homebutler:/config -v homebutler-state:/root/.homebutler -v ~/.ssh:/root/.ssh:ro -e HOMEBUTLER_TOKEN="$(openssl rand -hex 16)" ghcr.io/higangssh/homebutler',
+      next: <>For watching other machines over SSH: a container cannot see its own host. Open localhost:8080 and sign in with what <code>docker exec homebutler printenv HOMEBUTLER_TOKEN</code> prints.</>,
+    },
     {
       id: "go",
       label: "Go",
       command: `go install github.com/Higangssh/homebutler@${version}`,
+      next: "Needs Go. This build has every command but not the web dashboard.",
     },
   ];
 }
@@ -99,106 +100,48 @@ function useLatestVersion(): string {
 export default function Install() {
   const [active, setActive] = useState("curl");
   const [copied, setCopied] = useState(false);
-  const METHODS = methods(useLatestVersion());
+  const options = methods(useLatestVersion());
+  const { command, prompt = "$", next } = options.find((m) => m.id === active)!;
 
-  const current = METHODS.find((m) => m.id === active)!;
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(current.command);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+    } catch {
+      return; // the command is on the page and selects in one tap
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <section id="install" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-6">
-        <motion.div {...fadeUp} className="text-center mb-12">
-          <p className="text-sm font-medium text-[#00ADD8] tracking-wider uppercase mb-3">
-            Install
-          </p>
-          <h2 className="text-3xl md:text-5xl font-bold gradient-text mb-4">
-            Up and running in seconds.
-          </h2>
-        </motion.div>
-
-        <motion.div {...fadeUp} className="max-w-2xl mx-auto">
-          {/* Tabs */}
-          <div className="grid grid-cols-3 sm:flex gap-1 mb-4 bg-[#18181b] rounded-lg p-1 border border-[#27272a]">
-            {METHODS.map((m) => (
-              <button
-                key={m.id}
-                onClick={() => {
-                  setActive(m.id);
-                  setCopied(false);
-                }}
-                className={`flex-1 text-sm py-2 px-1 sm:px-3 whitespace-nowrap rounded-md transition-all font-medium ${
-                  active === m.id
-                    ? "bg-[#27272a] text-[#fafafa]"
-                    : "text-[#a1a1aa] hover:text-[#e5e7eb]"
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Command block */}
-          <div className="terminal">
-            <div className="terminal-header">
-              <span className="terminal-dot bg-[#ef4444]" />
-              <span className="terminal-dot bg-[#f59e0b]" />
-              <span className="terminal-dot bg-[#10b981]" />
-              <span className="ml-auto">
-                <button
-                  onClick={handleCopy}
-                  className="text-xs text-[#52525b] hover:text-[#a1a1aa] transition-colors flex items-center gap-1.5"
-                >
-                  {copied ? (
-                    <>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 14 14"
-                        fill="none"
-                        stroke="#10b981"
-                        strokeWidth="1.5"
-                      >
-                        <path d="M3 7l3 3 5-6" />
-                      </svg>
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 14 14"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      >
-                        <rect x="4" y="4" width="8" height="8" rx="1.5" />
-                        <path d="M10 4V2.5A1.5 1.5 0 008.5 1h-6A1.5 1.5 0 001 2.5v6A1.5 1.5 0 002.5 10H4" />
-                      </svg>
-                      Copy
-                    </>
-                  )}
-                </button>
-              </span>
-            </div>
-            <div className="terminal-body !min-h-0">
-              <div className="flex">
-                <span className="text-[#00ADD8] select-none">{current.prompt ?? "$"} </span>
-                <code className="text-[#e5e7eb] ml-2 break-all">
-                  {current.command}
-                </code>
-              </div>
-            </div>
-          </div>
-          {current.note && (
-            <p className="mt-3 text-sm text-[#a1a1aa] text-center">{current.note}</p>
-          )}
-        </motion.div>
+    <section id="get" aria-labelledby="how">
+      <div className="wrap">
+        <div className="door">
+          <Ask id="how" q="How do I get it?" a="One command." />
+          <Butler />
+        </div>
+        <div className="card install">
+          <Segmented
+            name="method"
+            legend="How to install"
+            options={options}
+            value={active}
+            onChange={(id) => {
+              setActive(id);
+              setCopied(false);
+            }}
+          />
+          <code className="term command"><i aria-hidden="true">{prompt} </i><span>{command}</span></code>
+          <button className="btn primary big" onClick={copy}>
+            <span aria-live="polite">{copied ? "Copied" : "Copy the command"}</span>
+          </button>
+          <p className="fine">{next}</p>
+          <p className="fine">One binary, no database. Nothing stays running on the servers it reaches over SSH.</p>
+        </div>
+        <p className="links more">
+          <a href={`${DOCS}/#what-it-does`}>Everything it does</a>
+          <a href={`${DOCS}/installation`}>Other ways to install</a>
+        </p>
       </div>
     </section>
   );

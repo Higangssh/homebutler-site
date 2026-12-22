@@ -1,45 +1,26 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import StatsBar from "./components/StatsBar";
-import DemoVideo from "./components/DemoVideo";
-import Comparison from "./components/Comparison";
-import ChangeKinds from "./components/ChangeKinds";
-import KillingScenarios from "./components/KillingScenarios";
-import InventoryTopology from "./components/InventoryTopology";
-import Doctor from "./components/Doctor";
-import ProductShot from "./components/ProductShot";
-import AINative from "./components/AINative";
-import Install from "./components/Install";
-import FinalCTA from "./components/FinalCTA";
+import Backup from "./components/Backup";
+import Crash from "./components/Crash";
+import Dashboard from "./components/Dashboard";
 import Footer from "./components/Footer";
+import Hero from "./components/Hero";
+import Install from "./components/Install";
+import Limit from "./components/Limit";
+import Nav from "./components/Nav";
+import Record from "./components/Record";
 
 export default function App() {
   return (
     <>
-      <Navbar />
-      <main>
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav />
+      <main id="main">
         <Hero />
-        <StatsBar />
-        <div className="section-divider" />
-        <DemoVideo />
-        <div className="section-divider" />
-        <Comparison />
-        <div className="section-divider" />
-        <ChangeKinds />
-        <div className="section-divider" />
-        <InventoryTopology />
-        <div className="section-divider" />
-        <Doctor />
-        <div className="section-divider" />
-        <KillingScenarios />
-        <div className="section-divider" />
-        <ProductShot />
-        <div className="section-divider" />
-        <AINative />
-        <div className="section-divider" />
+        <Dashboard />
+        <Crash />
+        <Backup />
+        <Limit />
+        <Record />
         <Install />
-        <div className="section-divider" />
-        <FinalCTA />
       </main>
       <Footer />
     </>

@@ -1,10 +1,12 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { hydrateRoot } from "react-dom/client";
 import App from "./App";
 import "./app.css";
 
-createRoot(document.getElementById("root")!).render(
+// The markup is already in the page: vite.config.ts renders it at build time.
+hydrateRoot(
+  document.getElementById("root")!,
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );
