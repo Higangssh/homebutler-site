@@ -75,8 +75,19 @@ export default function Doctor() {
                 homebutler doctor, shortened
               </span>
             </div>
-            <pre className="terminal-body !min-h-0 text-xs md:text-sm leading-relaxed whitespace-pre overflow-x-auto">
-              <code className="text-[#e5e7eb]">{DOCTOR_OUTPUT}</code>
+            {/* Long lines wrap under their own text, as nothing here can be
+                read cut off at the edge of a phone. */}
+            <pre className="terminal-body !min-h-0 !text-xs leading-relaxed whitespace-pre-wrap break-words">
+              <code className="text-[#e5e7eb]">
+                {DOCTOR_OUTPUT.split("\n").map((line, i) => (
+                  <span
+                    key={i}
+                    className={`block ${line.startsWith(" ") ? "pl-[5ch] -indent-[5ch]" : "pl-[3ch] -indent-[3ch]"}`}
+                  >
+                    {line || "\u00a0"}
+                  </span>
+                ))}
+              </code>
             </pre>
           </motion.div>
 

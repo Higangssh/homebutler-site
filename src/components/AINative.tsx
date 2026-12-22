@@ -17,12 +17,15 @@ const MCP_CONFIG = `{
 }`;
 
 // What the command prints for a record of these four, taken from v1.15.0.
-const ACTIONS_OUTPUT = `$ homebutler actions
-TIME                 ACTION          TARGET     RESULT  VIA
-2026-12-06 09:27:51  docker_stop     old-app    failed  mcp
-2026-12-06 04:02:09  docker_restart  gitea      ok      rule "web"
-2026-12-06 03:11:40  docker_restart  nextcloud  ok      chat
-2026-12-05 23:40:12  backup_create   -          ok      cli`;
+// Split after the time, so a phone can put the rest on a line of its own: on
+// one line, RESULT and VIA are off its screen.
+const ACTIONS_OUTPUT = [
+  ["TIME               ", 'ACTION          TARGET     RESULT  VIA'],
+  ["2026-12-06 09:27:51", 'docker_stop     old-app    failed  mcp'],
+  ["2026-12-06 04:02:09", 'docker_restart  gitea      ok      rule "web"'],
+  ["2026-12-06 03:11:40", 'docker_restart  nextcloud  ok      chat'],
+  ["2026-12-05 23:40:12", 'backup_create   -          ok      cli'],
+];
 
 // The product's own words for these are in its README and in
 // docs/mcp-server.md, docs/docs/monitoring/chat.mdx and
@@ -88,8 +91,19 @@ export default function AINative() {
               client. Read mode stops changes, not reading: logs and container
               details are still visible to the agent.
             </p>
-            <pre className="terminal terminal-body !min-h-0 !p-4 !text-xs mt-4 overflow-x-auto">
-              <code className="text-[#e5e7eb]">{ACTIONS_OUTPUT}</code>
+            <pre className="terminal terminal-body !min-h-0 !p-4 !text-[min(11px,2.9vw)] sm:!text-xs mt-4 overflow-x-auto">
+              <code className="text-[#e5e7eb]">
+                $ homebutler actions
+                {ACTIONS_OUTPUT.map(([time, rest]) => (
+                  <span key={time} className="block">
+                    <span className="block text-[#a1a1aa] sm:inline sm:text-inherit">
+                      {time}
+                    </span>
+                    <span className="hidden sm:inline">{"  "}</span>
+                    {rest}
+                  </span>
+                ))}
+              </code>
             </pre>
           </motion.div>
 
