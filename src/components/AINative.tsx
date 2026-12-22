@@ -56,11 +56,11 @@ export default function AINative() {
           </p>
           <h2 className="text-3xl md:text-5xl font-bold gradient-text mb-4">
             Hand over the work. <br className="md:hidden" />
-            Keep the last word.
+            Set the limit first.
           </h2>
           <p className="text-[#a1a1aa] text-lg max-w-2xl mx-auto">
-            An agent gets typed tools, not a shell. How far it can go is yours to
-            set.
+            homebutler gives an agent typed tools, not a shell. Which class of
+            them it is offered is yours to set.
           </p>
         </motion.div>
 
@@ -68,7 +68,7 @@ export default function AINative() {
           {/* MCP config. min-w-0, or the longest line widens the page on a phone */}
           <motion.div {...fadeUp} className="min-w-0">
             <p className="text-sm font-medium text-[#a1a1aa] mb-3">
-              Add to your MCP config. This agent can look, not change:
+              Add to your MCP config. This one offers only the tools that look:
             </p>
             <div className="terminal">
               <div className="terminal-header">

@@ -169,8 +169,8 @@ export default function KillingScenarios() {
                 <code className="text-[#00ADD8] bg-[#18181b] px-1.5 py-0.5 rounded text-sm">
                   --max-risk read
                 </code>{" "}
-                and it can look, not change: tools that change something are not
-                offered, and are refused if called by name.
+                and tools that change something are not offered, and are refused
+                if called by name.
               </p>
             </div>
             <div className="glow-primary">
