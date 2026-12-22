@@ -24,8 +24,8 @@ export default function Update() {
           <li><b>Not a backup</b> The copy is on the same disk, and only stays until the next update.</li>
         </ul>
         <p className="fine">
-          A real Vaultwarden, with the output shortened. We damaged its data on purpose, so that the new version could not start.
-          After that half minute an update stays, and you would put the copy back by hand. What was saved in a version that
+          A real Vaultwarden, with the output shortened. For the first one we damaged its data on purpose, so that the new
+          version could not start. After that half minute an update stays, and you would put the copy back by hand. What was saved in a version that
           failed is kept in a folder, not in the app.
         </p>
       </div>
