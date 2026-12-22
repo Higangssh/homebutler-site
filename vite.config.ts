@@ -1,6 +1,5 @@
-import { defineConfig } from 'vite'
+import { defineConfig, runnerImport, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import { cloudflare } from "@cloudflare/vite-plugin";
 
 // The install commands name a version, because `go install …@latest` fetches
@@ -38,9 +37,27 @@ async function latestRelease(): Promise<string> {
   }
 }
 
-export default defineConfig(async () => ({
-  plugins: [react(), tailwindcss(), cloudflare()],
-  define: {
-    __HOMEBUTLER_VERSION__: JSON.stringify(await latestRelease()),
-  },
-}))
+// The page is written into index.html when it is built, so it can be read
+// before any script arrives, and by a reader or a crawler that runs none. It
+// used to be a second copy of the hero kept in step by hand, and the two did
+// not say the same thing. main.tsx takes over this markup as it is.
+function prerender(define: Record<string, string>): Plugin {
+  return {
+    name: "prerender",
+    async transformIndexHtml(html) {
+      const { module } = await runnerImport<{ render: () => string }>("./src/prerender.ts", {
+        configFile: false,
+        define,
+      });
+      return html.replace("<!--app-->", () => module.render());
+    },
+  };
+}
+
+export default defineConfig(async () => {
+  const define = { __HOMEBUTLER_VERSION__: JSON.stringify(await latestRelease()) };
+  return {
+    plugins: [react(), cloudflare(), prerender(define)],
+    define,
+  };
+})
