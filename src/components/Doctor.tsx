@@ -34,7 +34,7 @@ const CARDS = [
   },
   {
     title: "Proxmox endpoints, checked with the read token",
-    text: "Doctor makes the same read-only call proxmox status makes, so the two never disagree about what a token can reach. When the token is refused, the suggested fix is PVEAuditor, never Administrator.",
+    text: "Doctor makes the same read-only call proxmox status makes, so the two never disagree about what a token can reach. When the token lacks a permission, the suggested fix is PVEAuditor, never Administrator.",
   },
 ];
 
