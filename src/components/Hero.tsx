@@ -12,6 +12,10 @@ export default function Hero() {
           <Butler first alt="The HomeButler mascot, a butler holding a small server on a tray" />
           <Report />
         </div>
+        <p className="fine">
+          A sample report, without its suggested commands. <b>replaced</b> is the same name with a different container behind it.
+          {" "}<b>skipped</b> could not be compared, so the report does not call it unchanged.
+        </p>
       </div>
     </section>
   );

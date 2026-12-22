@@ -5,23 +5,25 @@ import { alert, proposal } from "../captures";
 type Answer = "approved" | "declined";
 
 /** The alert, and the proposal the Restart button opens. Approve and Decline
-    work, and say what the bot says. */
+    work, and do what the bot does: the outcome goes under the proposal, and the
+    buttons go away. Reset is this page's own. */
 export default function Chat() {
   const [answer, setAnswer] = useState<Answer | null>(null);
-  const firstButton = useRef<HTMLButtonElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
   // The button that was pressed goes away, so the focus moves to the one that
-  // takes its place.
+  // comes: Reset, or Approve.
   const reply = (next: Answer | null) => {
     flushSync(() => setAnswer(next));
-    firstButton.current?.focus();
+    button.current?.focus();
   };
 
   return (
     <div className="card chat">
       <div className="chat-top">
         <img src="/images/butler-mark.webp" width="128" height="128" alt="" />
-        <span><b>HomeButler</b><small>your bot, in Telegram</small></span>
+        <span><b>HomeButler</b><small>your Telegram bot</small></span>
+        {answer && <button ref={button} className="btn quiet" onClick={() => reply(null)}>Reset</button>}
       </div>
 
       <div className="bubble">
@@ -40,24 +42,16 @@ export default function Chat() {
       <div className="bubble" aria-live="polite">
         <p><b>{proposal.title}</b></p>
         <pre>{proposal.call}</pre>
-        <div className="swap">
-          <p data-gone={answer !== null}>
-            {proposal.details.map((line) => <span key={line}>{line}</span>)}
-          </p>
-          {answer && <p>{proposal[answer].map((line) => <span key={line}>{line}</span>)}</p>}
-        </div>
+        <p>{proposal.details.map((line) => <span key={line}>{line}</span>)}</p>
+        {answer && <p className="outcome">{proposal[answer].map((line) => <span key={line}>{line}</span>)}</p>}
       </div>
 
-      <div className="chat-actions">
-        {answer ? (
-          <button ref={firstButton} className="btn quiet" onClick={() => reply(null)}>Ask again</button>
-        ) : (
-          <>
-            <button ref={firstButton} className="btn dark" onClick={() => reply("approved")}>Approve</button>
-            <button className="btn quiet" onClick={() => reply("declined")}>Decline</button>
-          </>
-        )}
-      </div>
+      {!answer && (
+        <div className="chat-actions">
+          <button ref={button} className="btn dark" onClick={() => reply("approved")}>Approve</button>
+          <button className="btn quiet" onClick={() => reply("declined")}>Decline</button>
+        </div>
+      )}
     </div>
   );
 }

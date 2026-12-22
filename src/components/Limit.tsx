@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { answers } from "../captures";
+import { DOCS } from "../links";
 import { Ask, Check, Segmented } from "./ui";
 
 type Level = keyof typeof answers;
@@ -38,11 +39,6 @@ export default function Limit() {
             <h3>How far may it go?</h3>
             <Segmented name="max-risk" legend="Highest risk an agent may use" options={LEVELS} value={level} onChange={setLevel} />
             <p aria-live="polite">{LEVELS[at].text}</p>
-            <code className="term"><i aria-hidden="true">$ </i>homebutler mcp --max-risk <b>{level}</b></code>
-            <code className="term answer"><i>{answer.call}</i> {answer.text}</code>
-            <p className="fine">
-              This limits what an agent changes through HomeButler. What it reads can hold secrets, and an agent with a shell of its own is not limited.
-            </p>
           </div>
           <ul className="tools">
             {TOOLS.map(({ label, tool, from }) => {
@@ -59,7 +55,15 @@ export default function Limit() {
               );
             })}
           </ul>
+          <div className="limit-set">
+            <code className="term"><i aria-hidden="true">$ </i>homebutler mcp --max-risk <b>{level}</b></code>
+            <code className="term answer"><i>{answer.call}</i> {answer.text}</code>
+            <p className="fine">
+              Over MCP HomeButler does not ask first: the level is the limit. What an agent reads can hold secrets, and an agent with a shell of its own is not limited.
+            </p>
+          </div>
         </div>
+        <p className="more"><a className="btn quiet" href={`${DOCS}/agents/mcp-server`}>Connect your agent</a></p>
       </div>
     </section>
   );

@@ -19,6 +19,7 @@ export default function Record() {
             </li>
           ))}
         </ul>
+        <p className="fine">Sample data, with the times in UTC. The command prints your local time.</p>
       </div>
     </section>
   );

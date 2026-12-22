@@ -12,7 +12,7 @@ export function Ask({ id, q, a, children }: { id: string; q: string; a: string; 
   );
 }
 
-/** The art is 716 x 948 and always cut at the waist by whatever is in front of
+/** The art is 716 x 948 and always cut above the feet by whatever is in front of
     it: between the feet it has a white shadow that shows on a dark page. */
 export function Butler({ alt = "", first = false }: { alt?: string; first?: boolean }) {
   return (

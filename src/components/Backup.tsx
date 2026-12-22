@@ -15,7 +15,7 @@ export default function Backup() {
               {drill.apps.map((app) => (
                 <li key={app}>
                   <span className="mark ok"><Check /></span>
-                  <span><b>{app}</b><small>{drill.checks}</small></span>
+                  <span><b>{app}</b><small>{drill.checks.replace(/· /g, "·\u00a0")}</small></span>
                 </li>
               ))}
             </ul>

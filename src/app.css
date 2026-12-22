@@ -79,11 +79,11 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.5;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -96,7 +96,7 @@ a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 i { font-style: normal; }
 b { font-weight: 600; }
-small { font-size: 15px; font-weight: 400; color: var(--text-3); }
+small { font-size: 0.9375rem; font-weight: 400; color: var(--text-3); }
 button { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
 fieldset { border: 0; min-width: 0; }
 :focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
@@ -115,9 +115,9 @@ h2 span { display: block; }
 h2 .q { color: var(--text-3); }
 h3 { font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
 .lead { max-width: 36em; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); color: var(--text-2); text-wrap: balance; }
-.fine { font-size: 15px; color: var(--text-3); text-wrap: pretty; }
+.fine { font-size: 0.9375rem; color: var(--text-3); text-wrap: pretty; }
 .lead code { font-size: 0.9em; }
-.fine code { font-size: 14.5px; }
+.fine code { font-size: 0.90625rem; }
 .lead code, .fine code { font-family: var(--mono); letter-spacing: 0; color: var(--text); overflow-wrap: anywhere; }
 
 /* ---- Bands -------------------------------------------------------------- */
@@ -133,15 +133,16 @@ section.alt { --tile: var(--tile-on-alt); background: var(--page-alt); }
 .card { position: relative; border-radius: 24px; background: var(--card); }
 .stage .card { box-shadow: var(--lift); }
 
-/* --butler is how wide he is drawn: 480px at most, beyond which the art goes
-   soft. The percentages below put his waist behind the edge in front of him. */
+/* --butler is how wide he is drawn: 440px at most, because the art is 716px
+   wide and a sharp screen already stretches it from 358px. The percentages
+   below put him behind the edge in front of him. */
 .butler { max-width: none; width: var(--butler); }
 
 /* ---- Things to press ---------------------------------------------------- */
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 14px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s, color 0.15s, transform 0.15s var(--ease); }
 .btn:active { transform: scale(0.97); }
-.btn.big { min-height: 58px; padding: 0 28px; border-radius: 18px; font-size: 18px; }
+.btn.big { min-height: 58px; padding: 0 28px; border-radius: 18px; font-size: min(1.125rem, 6vw); }
 .btn.primary { background: var(--accent-strong); color: var(--on-accent); }
 .btn.primary:hover { background: var(--accent-press); }
 .btn.dark { background: var(--text); color: var(--page); }
@@ -151,20 +152,21 @@ section.alt { --tile: var(--tile-on-alt); background: var(--page-alt); }
 .segmented { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 5px; border-radius: 18px; background: var(--field); }
 .segmented label { position: relative; }
 .segmented input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.segmented span { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 13px; font-size: min(16px, 4.6vw); font-weight: 600; color: var(--text-2); white-space: nowrap; transition: background-color 0.15s, color 0.15s; }
+.segmented span { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 13px; font-size: min(1rem, 4.4vw); font-weight: 600; color: var(--text-2); white-space: nowrap; transition: background-color 0.15s, color 0.15s; }
 .segmented input:checked + span { background: var(--text); color: var(--page); }
 .segmented input:focus-visible + span { outline: 3px solid var(--accent-strong); outline-offset: 1px; }
 @media (forced-colors: active) {
+  .btn, .card, .tile, .term, .pill, .segmented { border: 1px solid; }
   .segmented input:checked + span { background: Highlight; color: HighlightText; forced-color-adjust: none; }
 }
 
 /* ---- Small parts -------------------------------------------------------- */
 
-.term { display: block; padding: 16px 18px; border-radius: 16px; background: var(--term); color: var(--term-text); font-family: var(--mono); font-size: 14.5px; line-height: 1.55; letter-spacing: 0; overflow-wrap: anywhere; }
+.term { display: block; padding: 16px 18px; border-radius: 16px; background: var(--term); color: var(--term-text); font-family: var(--mono); font-size: 0.90625rem; line-height: 1.55; letter-spacing: 0; overflow-wrap: anywhere; }
 .term i { color: var(--term-dim); }
 .term b { color: var(--term-accent); font-weight: 500; }
 
-.pill { flex: none; padding: 4px 12px; border-radius: 99px; font-size: 15px; font-weight: 600; line-height: 1.4; text-align: center; background: var(--field); color: var(--text-2); }
+.pill { flex: none; padding: 4px 12px; border-radius: 99px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; text-align: center; background: var(--field); color: var(--text-2); }
 .pill.ok { background: var(--ok-weak); color: var(--ok-text); }
 .pill.warn { background: var(--warn-weak); color: var(--warn-text); }
 .pill.info { background: var(--accent-weak); color: var(--accent-text); }
@@ -176,27 +178,25 @@ section.alt { --tile: var(--tile-on-alt); background: var(--page-alt); }
 
 .top { position: sticky; top: 0; z-index: 10; background: var(--top-bg); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.brand { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+.brand { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: min(1.125rem, 6vw); font-weight: 700; letter-spacing: -0.02em; }
 .brand img { width: 30px; }
 .links { display: flex; }
 .links a:not(.btn) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 7px; border-radius: 12px; font-weight: 500; color: var(--text-2); }
 .links a:not(.btn):hover { color: var(--text); }
-.top .links { font-size: 16px; }
-.top .btn { min-height: 44px; margin-left: 2px; padding: 0 12px; }
+.top .links { font-size: min(1rem, 5vw); }
+.top .btn { min-height: 44px; margin-left: 4px; padding: 0 14px; }
 
 /* ---- Hero --------------------------------------------------------------- */
 
 .hero { padding-top: 48px; text-align: center; }
 .hero .lead { max-width: 27em; margin: 20px auto 28px; }
-.hero .stage { --butler: 262px; height: 770px; margin-top: 48px; text-align: left; }
-.hero .butler { margin: 14px auto 0; }
+.hero .stage { --butler: 262px; margin-top: 48px; padding: 14px 16px 16px; text-align: left; }
+.hero .butler { margin: 0 auto calc(var(--butler) * -0.49); }
 
-/* Taller than the stage, which cuts it: the last rows are there for whoever
-   has the page read out. */
-.report { position: absolute; left: 16px; right: 16px; top: 232px; bottom: -24px; padding: 22px 20px; border-radius: 20px; font-size: 15px; line-height: 1.45; }
-.report h2 { font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; text-wrap: initial; }
+.report { padding: 22px 20px; border-radius: 20px; font-size: 0.9375rem; line-height: 1.45; }
+.report h2 { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; text-wrap: initial; }
 .report h2 small { display: block; text-wrap: balance; font-weight: 500; letter-spacing: -0.01em; }
-.report h3 { margin: 18px 0 4px; font-size: 15px; line-height: 1.45; letter-spacing: -0.01em; }
+.report h3 { margin: 18px 0 4px; font-size: 0.9375rem; line-height: 1.45; letter-spacing: -0.01em; }
 .report li { display: flex; align-items: center; gap: 12px; padding: 7px 0; color: var(--text-2); text-wrap: pretty; }
 .report li b { color: var(--text); overflow-wrap: anywhere; }
 .report .bang { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; font-weight: 800; background: var(--warn-weak); color: var(--warn-text); }
@@ -204,7 +204,12 @@ section.alt { --tile: var(--tile-on-alt); background: var(--page-alt); }
 .report .changes span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .report .pill { width: 5.4em; padding: 3px 0; }
 
-.wrap > .fine { margin-top: 20px; padding: 0 4px; }
+.hero .fine { max-width: 46em; margin-inline: auto; text-wrap: balance; }
+.fine b { color: var(--text-2); }
+
+.wrap > .fine { margin-top: 20px; }
+.wrap > .fine + .fine { margin-top: 8px; }
+.more { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 
 /* ---- Dashboard ---------------------------------------------------------- */
 
@@ -213,22 +218,21 @@ section.alt { --tile: var(--tile-on-alt); background: var(--page-alt); }
 
 /* ---- Crash -------------------------------------------------------------- */
 
-section[aria-labelledby='crash'] .stage { --butler: min(100%, 360px); padding: 8px 16px 16px; }
-section[aria-labelledby='crash'] .butler { margin: 0 auto -40%; }
+section[aria-labelledby='crash'] .stage { --butler: min(100%, 300px); padding: 8px 16px 16px; }
+section[aria-labelledby='crash'] .butler { margin: 0 auto calc(var(--butler) * -0.44); }
 
-.chat { display: grid; gap: 8px; padding: 16px; font-size: 16px; line-height: 1.45; }
-.chat-top { display: flex; align-items: center; gap: 12px; padding: 0 4px 6px; }
+.chat { display: grid; gap: 8px; padding: 16px; font-size: 1rem; line-height: 1.4375; }
+.chat-top { min-height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 4px 6px; }
 .chat-top img { width: 44px; border-radius: 50%; background: var(--stage); }
+.chat-top .btn { min-height: 44px; margin-left: auto; padding: 0 14px; }
 .chat-top b, .chat-top small { display: block; line-height: 1.3; }
 .bubble { display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--field); }
 .bubble p > b { font-weight: 700; }
 .bubble span, .bubble small { display: block; }
 .bubble span, .bubble pre { overflow-wrap: anywhere; }
-.bubble pre { font-family: var(--mono); font-size: 14.5px; letter-spacing: 0; white-space: pre-wrap; }
-/* The answer takes the place of the details, so the card keeps its height. */
-.swap { display: grid; }
-.swap p { grid-area: 1 / 1; }
-.swap [data-gone='true'] { visibility: hidden; }
+.bubble pre { font-family: var(--mono); font-size: 0.90625rem; letter-spacing: 0; white-space: pre-wrap; }
+/* As tall as the buttons it takes the place of, so the card keeps its height. */
+.outcome { min-height: 2lh; }
 .chat-actions { display: flex; gap: 8px; }
 .chat-actions .btn { flex: 1; }
 
@@ -250,7 +254,7 @@ section[aria-labelledby='crash'] .butler { margin: 0 auto -40%; }
 
 /* The sentence and the answer keep room for their longest, so nothing moves
    when the level does. */
-.limit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.limit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .limit-set { display: grid; gap: 14px; align-content: start; }
 .limit-set p:not(.fine) { min-height: 2lh; color: var(--text-2); }
 .limit .segmented { background: var(--on-tile); }
@@ -259,8 +263,9 @@ section[aria-labelledby='crash'] .butler { margin: 0 auto -40%; }
 .tools li { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 6px 0; line-height: 1.3; color: var(--text-3); }
 .tools .mark { background: var(--on-tile); }
 .tools .mark:empty::before { content: ''; width: 12px; height: 2.4px; border-radius: 2px; background: var(--text-3); }
-.tools .what { flex: 1; }
-.tools .what small { display: block; font-family: var(--mono); font-size: 14.5px; letter-spacing: 0; }
+.tools .what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tools li > b { min-width: 3.7em; text-align: right; }
+.tools .what small { display: block; font-family: var(--mono); font-size: 0.90625rem; letter-spacing: 0; }
 .tools [data-offered='true'] { color: var(--accent-text); }
 .tools [data-offered='true'] .what { color: var(--text); }
 .tools [data-offered='true'] .mark { background: var(--accent-weak); }
@@ -270,68 +275,76 @@ section[aria-labelledby='crash'] .butler { margin: 0 auto -40%; }
 .pill-term { width: max-content; max-width: 100%; padding: 12px 18px; }
 .records { display: grid; gap: 28px; margin-top: 32px; }
 .records li { position: relative; display: grid; gap: 2px; }
-.records b { padding-right: 60px; font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.records b { padding-right: 60px; font-size: 1.375rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; overflow-wrap: anywhere; }
 .records span:not(.pill) { color: var(--text-2); }
-.records time { font-family: var(--mono); font-size: 15px; letter-spacing: 0; color: var(--text-3); }
+.records time { font-family: var(--mono); font-size: 0.9375rem; letter-spacing: 0; color: var(--text-3); }
 .records .pill { position: absolute; top: 0; right: 0; }
 
 /* ---- Get it -------------------------------------------------------------- */
 
 /* The butler answers the door: behind the card, on the stage colour. */
-#get { padding-bottom: 72px; background: var(--stage); }
-#get .q { color: var(--on-stage); }
-#get .ask { margin-bottom: 8px; }
-.door { --butler: 278px; }
+.get { padding-bottom: 72px; background: var(--stage); }
+.get .q { color: var(--on-stage); }
+.get .ask { margin-bottom: 8px; }
+/* Install lands here, with the command and its button on the screen too. */
+.door { --butler: 190px; scroll-margin-top: 4px; }
 .door .butler { margin: 0 auto calc(var(--butler) * -0.38); }
-.install { display: grid; gap: 14px; padding: 16px; }
-.install .segmented span { font-size: min(15px, 4.6vw); }
-.install .command { min-height: 100px; word-break: break-all; }
-.install .command span { user-select: all; }
-.install .fine { padding: 0 4px; }
+.install { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; }
+.install .segmented span { font-size: min(0.9375rem, 4.4vw); }
+.install .command { min-height: calc(4lh + 32px); }
+.install .command > span { user-select: all; }
+.flag { white-space: nowrap; }
 .install .fine + .fine { margin-top: -8px; }
-.more { flex-wrap: wrap; gap: 0 12px; margin: 14px 0 0 -7px; }
-#get .more a { font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.get .more .btn { background: var(--card); color: var(--text); }
 
-footer { padding: 28px 0 40px; font-size: 15px; color: var(--text-3); }
+footer { padding: 28px 0 40px; font-size: 0.9375rem; color: var(--text-3); }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
-footer .links { flex-wrap: wrap; margin: 0 -10px; }
+footer .links { flex-wrap: wrap; margin: 0 -7px; }
+
+/* The widths are in em, so somebody who reads with larger letters gets the
+   layout those letters fit in. */
 
 /* ---- Under 375px --------------------------------------------------------- */
 
-@media (max-width: 374px) {
-  .brand img { display: none; }
+@media (max-width: 23.375em) {
+  .brand img, .chat-top img, .top a[href*='github'] { display: none; }
   .tile { padding: 28px 18px; }
+  .hero .stage { padding-inline: 10px; }
+  .report { padding: 20px 14px; }
+  .report li { gap: 8px; }
   .tools li { gap: 10px; }
+  .segmented span { letter-spacing: -0.03em; }
+  .install .command { padding-inline: 9px; }
   .answer { min-height: calc(7lh + 32px); }
 }
 
 /* ---- From 700px ---------------------------------------------------------- */
 
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
   section { padding: 120px 0; }
   .wrap { padding: 0 32px; }
   .ask { margin-bottom: 52px; }
   .tile { padding: 34px 32px; }
 
-  /* Sized by the stage, so the tray only ever reaches the edge of the card. */
   .hero { padding-top: 64px; }
-  .hero .stage { container-type: inline-size; height: clamp(450px, 54vw, 580px); }
-  .hero .butler { --butler: min(48cqw, 480px); position: absolute; z-index: 1; left: -1cqw; bottom: calc(var(--butler) * -0.28); margin: 0; }
-  .report { left: auto; right: 4cqw; top: 5.2cqw; width: 56cqw; padding: 24px; }
+  .hero .stage { --butler: 320px; padding: 18px 32px 32px; }
+  .report { padding: 24px; }
   .report h2 small { display: inline; }
-  .brand { gap: 8px; font-size: 19px; }
+  .brand { gap: 8px; font-size: 1.1875rem; }
   .brand img { width: 34px; }
   .links a:not(.btn) { padding: 0 10px; }
+  footer .links { margin: 0 -10px; }
   .top .btn { padding: 0 16px; }
 
-  section[aria-labelledby='crash'] .stage { --butler: 380px; display: flex; justify-content: flex-end; padding: 48px 32px; }
-  section[aria-labelledby='crash'] .butler { position: absolute; left: -44px; bottom: calc(var(--butler) * -0.28); margin: 0; }
-  .chat { width: 380px; padding: 20px; }
+  section[aria-labelledby='crash'] .stage { --butler: 320px; padding: 18px 32px 32px; }
+  .chat { width: 420px; margin: 0 auto; padding: 20px; }
 
   .pair { grid-template-columns: 1fr 1fr; gap: 16px; }
 
-  .limit { grid-template-columns: 1fr 1fr; gap: 32px 48px; }
-  .answer { min-height: calc(7lh + 32px); }
+  .limit { gap: 24px; }
+  .tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .limit-set p:not(.fine) { min-height: 0; }
+  .answer { min-height: calc(3lh + 32px); }
 
   .records { gap: 0; margin-top: 28px; }
   .records li { grid-template-columns: 200px 1fr 1fr auto; align-items: center; gap: 24px; min-height: 64px; }
@@ -339,37 +352,45 @@ footer .links { flex-wrap: wrap; margin: 0 -10px; }
   .records time { order: -1; }
   .records .pill { position: static; }
 
-  #get { padding-bottom: 96px; }
+  .get { padding-bottom: 96px; }
   .door { --butler: 333px; display: flex; align-items: flex-end; justify-content: space-between; }
-  #get .ask { margin-bottom: 44px; }
-  .door .butler { flex: none; margin: -60px 0 calc(var(--butler) * -0.38); }
+  .get .ask { margin-bottom: 44px; }
+  .door .butler { flex: none; margin: 0 0 calc(var(--butler) * -0.38); }
   .install { padding: 24px; }
-  .install .command { min-height: 86px; }
+  .install .command { min-height: calc(2lh + 32px); }
+  /* Two lines for every way to install, so the card keeps its height. */
+  .install .next { min-height: 2lh; }
 }
 
 /* ---- From 1000px --------------------------------------------------------- */
 
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   section { padding: 140px 0; }
   .ask { margin-bottom: 64px; }
   .tile { padding: 40px; }
 
-  .hero { padding-top: 56px; }
-
-  section[aria-labelledby='crash'] .stage { --butler: 480px; padding: 64px 72px; }
-  section[aria-labelledby='crash'] .butler { left: 24px; }
-  .chat { width: 420px; }
+  /* He stands beside the card and the stage cuts him, a little above the gap
+     between his feet. */
+  .hero .stage, section[aria-labelledby='crash'] .stage { --butler: 440px; padding: 40px; }
+  .hero .butler, section[aria-labelledby='crash'] .butler { position: absolute; left: 24px; bottom: calc(var(--butler) * -0.21); margin: 0; }
+  .hero { padding-top: 48px; }
+  .hero .stage { --butler: min(42vw, 440px); margin-top: 40px; }
+  .hero .butler { left: -12px; }
+  .report { width: 57%; margin-left: auto; }
+  section[aria-labelledby='crash'] .stage { padding: 64px 72px; }
+  .chat { margin-right: 0; }
 
   .pair { grid-template-columns: 7fr 5fr; }
-  .limit-set p:not(.fine) { min-height: 0; }
+  .limit { grid-template: auto 1fr / 1fr 1fr; gap: 14px 48px; }
+  .tools { display: block; grid-area: 1 / 2 / 3; }
   .answer { min-height: calc(4lh + 32px); }
 
-  #get { padding-top: 120px; }
-  .door { --butler: 466px; }
-  #get .ask { margin-bottom: 56px; }
+  .get { padding-top: 80px; }
+  .door { --butler: 412px; }
+  .get .ask { margin-bottom: 56px; }
   .install { gap: 18px; padding: 36px 40px; }
   .install .segmented { grid-template-columns: repeat(6, 1fr); }
-  .install .command { min-height: 0; padding: 22px 24px; font-size: 16px; }
+  .install .command { min-height: 0; padding: 22px 24px; font-size: min(1rem, 1.5vw); }
 }
 
 /* ---- Motion --------------------------------------------------------------- */
@@ -387,7 +408,6 @@ footer .links { flex-wrap: wrap; margin: 0 -10px; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @keyframes rise { from { translate: 0 56px; } }

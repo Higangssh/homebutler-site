@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { DOCS, GITHUB } from "../links";
 import { Ask, Butler, Segmented } from "./ui";
 
@@ -16,7 +16,7 @@ interface Method {
   next: ReactNode;
 }
 
-const REPORT = <>Then run <code>homebutler report</code>. The first run saves a snapshot, and the next one tells you what changed.</>;
+const REPORT = <>Then run <code>homebutler report</code>. The first run saves a snapshot, and the next one tells you what changed. <code>homebutler doctor</code> looks for common problems right away.</>;
 
 function methods(version: string): Method[] {
   // Release archives drop the "v" from the tag: v1.8.0 ships
@@ -97,6 +97,14 @@ function useLatestVersion(): string {
   return version;
 }
 
+// Lets a long address break after a slash and not inside a name, and keeps a
+// flag with its dash. What is copied or selected stays the same.
+function breakable(command: string): ReactNode {
+  return command.split(/( -{1,2}\w+)/).map((part, i) =>
+    i % 2 ? <Fragment key={i}> <span className="flag">{part.trim()}</span></Fragment>
+      : (part.match(/[^/]+\/*|\/+/g) ?? []).map((piece, j) => <Fragment key={`${i}-${j}`}>{piece}<wbr /></Fragment>));
+}
+
 export default function Install() {
   const [active, setActive] = useState("curl");
   const [copied, setCopied] = useState(false);
@@ -114,9 +122,9 @@ export default function Install() {
   };
 
   return (
-    <section id="get" aria-labelledby="how">
+    <section className="get" aria-labelledby="how">
       <div className="wrap">
-        <div className="door">
+        <div className="door" id="get">
           <Ask id="how" q="How do I get it?" a="One command." />
           <Butler />
         </div>
@@ -131,16 +139,16 @@ export default function Install() {
               setCopied(false);
             }}
           />
-          <code className="term command"><i aria-hidden="true">{prompt} </i><span>{command}</span></code>
+          <code className="term command"><i aria-hidden="true">{prompt} </i><span>{breakable(command)}</span></code>
           <button className="btn primary big" onClick={copy}>
             <span aria-live="polite">{copied ? "Copied" : "Copy the command"}</span>
           </button>
-          <p className="fine">{next}</p>
+          <p className="fine next">{next}</p>
           <p className="fine">One binary, no database. Nothing stays running on the servers it reaches over SSH.</p>
         </div>
-        <p className="links more">
-          <a href={`${DOCS}/#what-it-does`}>Everything it does</a>
-          <a href={`${DOCS}/installation`}>Other ways to install</a>
+        <p className="more">
+          <a className="btn quiet" href={`${DOCS}/#what-it-does`}>Everything it does</a>
+          <a className="btn quiet" href={`${DOCS}/installation`}>Other ways to install</a>
         </p>
       </div>
     </section>

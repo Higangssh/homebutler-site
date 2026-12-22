@@ -1,3 +1,4 @@
+import { DOCS } from "../links";
 import Chat from "./Chat";
 import { Ask, Butler } from "./ui";
 
@@ -14,8 +15,12 @@ export default function Crash() {
         </div>
         <p className="fine">
           Shortened: the real alert also lists what changed elsewhere, names the two reports it compared, and says that a change may have come after the crash.
-          It needs <code>homebutler watch</code> running and a Telegram bot of your own.
         </p>
+        <p className="fine">
+          It needs <code>homebutler watch start</code> running with crash notifications on, and the chat turned on with your own Telegram bot and user ID.
+          The Restart button also needs <code>chat.max_risk: write</code>.
+        </p>
+        <p className="more"><a className="btn quiet" href={`${DOCS}/monitoring/chat`}>Set up the chat</a></p>
       </div>
     </section>
   );
