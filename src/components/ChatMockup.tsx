@@ -1,92 +1,71 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-interface ChatMessage {
-  id: number;
-  type: "bot" | "user";
-  name?: string;
-  content: React.ReactNode;
-  time: string;
-  delay: number; // ms before appearing
+// The words in these two messages are what homebutler sends, from alertText
+// and proposalText in internal/chat, run over a made-up incident. When the
+// product changes them, take them from there again rather than editing here.
+
+// What has happened in the chat so far, and when it happens (ms).
+const STEPS = [
+  { step: 1, at: 600 }, // the alert arrives
+  { step: 2, at: 5200 }, // Restart is tapped
+  { step: 3, at: 6000 }, // which only opens a proposal
+  { step: 4, at: 9600 }, // Approve is tapped
+  { step: 5, at: 10400 }, // and the proposal is edited to say it ran
+];
+const LOOP_MS = 15500;
+
+function Message({ time, children }: { time: string; children: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      className="shrink-0 w-full max-w-[340px]"
+    >
+      <div className="px-3 py-2 rounded-xl rounded-bl-sm bg-[#182533] text-[#e8e8e8] text-[12.5px] leading-snug">
+        {children}
+        <div className="text-[11px] text-white/40 text-right mt-1">{time}</div>
+      </div>
+    </motion.div>
+  );
 }
 
-const messages: ChatMessage[] = [
-  {
-    id: 1,
-    type: "bot",
-    name: "homebutler",
-    content: (
-      <div className="font-mono text-[12.5px] leading-relaxed rounded-lg p-3 bg-[#1a1a2e] border-l-[3px] border-l-[#ef4444]">
-        <div className="text-[#ef4444] font-semibold mb-1">🔴 ALERT — disk-full</div>
-        <div><span className="text-[#71717a]">Server:</span> demo-node</div>
-        <div><span className="text-[#71717a]">Disk:</span> <span className="text-[#ef4444]">91.2%</span> <span className="text-[#71717a]">(threshold: 85%)</span></div>
-        <div><span className="text-[#71717a]">Mount:</span> /dev/sda1</div>
-        <div className="mt-2"><span className="text-[#f59e0b]">→ Executing playbook...</span></div>
-        <div><span className="text-[#00ADD8]">$ docker system prune -f</span></div>
-      </div>
-    ),
-    time: "3:14 AM",
-    delay: 800,
-  },
-  {
-    id: 2,
-    type: "user",
-    content: <span>status</span>,
-    time: "3:15 AM",
-    delay: 2500,
-  },
-  {
-    id: 3,
-    type: "bot",
-    name: "homebutler",
-    content: (
-      <div className="font-mono text-[12.5px] leading-relaxed rounded-lg p-3 bg-[#0f2922] border-l-[3px] border-l-[#10b981]">
-        <div className="text-[#10b981] font-semibold mb-1">✅ RESOLVED — disk-full</div>
-        <div><span className="text-[#71717a]">Reclaimed:</span> 4.2 GB</div>
-        <div><span className="text-[#71717a]">Disk now:</span> <span className="text-[#10b981]">66%</span></div>
-        <div><span className="text-[#71717a]">Duration:</span> 7s</div>
-        <div className="mt-2 text-[#71717a] text-[11px]">SERVER STATUS</div>
-        <div>demo-node <span className="text-[#10b981]">●</span> cpu 3% &nbsp;mem 41% &nbsp;disk <span className="text-[#10b981]">66%</span></div>
-        <div>lab-node-2 <span className="text-[#10b981]">●</span> cpu 8% &nbsp;mem 45% &nbsp;disk 52%</div>
-        <div>media-box &nbsp;<span className="text-[#10b981]">●</span> cpu 2% &nbsp;mem 38% &nbsp;disk 41%</div>
-      </div>
-    ),
-    time: "3:15 AM",
-    delay: 4200,
-  },
-  {
-    id: 4,
-    type: "user",
-    content: <span>👍</span>,
-    time: "3:15 AM",
-    delay: 6000,
-  },
-];
+function Buttons({ labels, pressed }: { labels: string[]; pressed?: string }) {
+  return (
+    <div className="flex gap-1 mt-1.5">
+      {labels.map((label) => (
+        <span
+          key={label}
+          className={`flex-1 text-center text-[12.5px] font-medium rounded-md py-1.5 transition-colors ${
+            pressed === label
+              ? "bg-[#6ab2f2] text-[#0e1621]"
+              : "bg-[#2b5278]/60 text-[#e8e8e8]"
+          }`}
+        >
+          {label}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function ChatMockup() {
-  const [visibleCount, setVisibleCount] = useState(0);
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
-    const timers: ReturnType<typeof setTimeout>[] = [];
+    let timers: ReturnType<typeof setTimeout>[] = [];
 
     const play = () => {
-      messages.forEach((msg, i) => {
-        timers.push(
-          setTimeout(() => {
-            setVisibleCount(i + 1);
-          }, msg.delay),
-        );
-      });
+      timers.forEach(clearTimeout);
+      timers = STEPS.map(({ step, at }) => setTimeout(() => setStep(step), at));
     };
 
     play();
-
-    // Reset and replay after all messages shown
-    const totalTime = messages[messages.length - 1].delay + 4000;
     const interval = setInterval(() => {
-      setVisibleCount(0);
+      setStep(0);
       play();
-    }, totalTime);
+    }, LOOP_MS);
 
     return () => {
       timers.forEach(clearTimeout);
@@ -95,7 +74,11 @@ export default function ChatMockup() {
   }, []);
 
   return (
-    <div className="w-full max-w-[420px] rounded-2xl overflow-hidden border border-[#27272a] bg-[#0e1621] shadow-2xl">
+    <div
+      role="img"
+      aria-label="A Telegram chat with homebutler: an alert says nextcloud was killed for running out of memory and what changed around it, Restart opens a proposal naming docker_restart, and it runs after Approve"
+      className="w-full max-w-[380px] rounded-2xl overflow-hidden border border-[#27272a] bg-[#0e1621] shadow-2xl"
+    >
       {/* Chat header */}
       <div className="flex items-center gap-3 px-4 py-3 bg-[#17212b] border-b border-[#27272a]">
         <div className="w-8 h-8 rounded-full bg-[#00ADD8] flex items-center justify-center text-[11px] font-bold text-white">
@@ -103,41 +86,76 @@ export default function ChatMockup() {
         </div>
         <div>
           <div className="text-[13px] font-semibold text-[#e8e8e8]">homebutler</div>
-          <div className="text-[11px] text-[#6ab2f2]">online</div>
+          <div className="text-[11px] text-[#6ab2f2]">bot</div>
         </div>
       </div>
 
-      {/* Messages */}
-      <div className="p-4 min-h-[380px] flex flex-col gap-2">
+      {/* Messages. The height is fixed, and older messages scroll off the top
+          as they do on a phone, so the page does not move while this plays. */}
+      <div className="p-3 h-[446px] flex flex-col justify-end gap-2 overflow-hidden">
         <AnimatePresence>
-          {messages.slice(0, visibleCount).map((msg) => (
-            <motion.div
-              key={msg.id}
-              initial={{ opacity: 0, y: 12, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className={`flex ${msg.type === "user" ? "justify-end" : "justify-start"}`}
-            >
-              <div
-                className={`max-w-[340px] px-3 py-2 rounded-xl text-[14px] leading-relaxed ${
-                  msg.type === "bot"
-                    ? "bg-[#182533] text-[#e8e8e8] rounded-bl-sm"
-                    : "bg-[#2b5278] text-[#e8e8e8] rounded-br-sm"
-                }`}
-              >
-                {msg.name && (
-                  <div className="text-[13px] font-semibold text-[#6ab2f2] mb-0.5">
-                    {msg.name}
-                  </div>
-                )}
-                {msg.content}
-                <div className="text-[11px] text-white/40 text-right mt-1">
-                  {msg.time}
-                  {msg.type === "user" && " ✓✓"}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+          {step >= 1 && (
+            <Message key="alert" time="3:10 AM">
+              <p>
+                🔴 <b>nextcloud crashed</b>
+              </p>
+              <p className="italic">docker · Sun 6 Dec 03:10 UTC</p>
+              <p className="mt-2">
+                <b>Why:</b> killed for running out of memory (oom, high confidence)
+              </p>
+              <p>
+                <b>Exit code:</b> 137, killed for running out of memory
+              </p>
+              <p className="mt-2 font-bold">What changed around it</p>
+              <p className="italic">between 2026-12-06T00:00:00Z and now</p>
+              <p>To it:</p>
+              <p>
+                • replaced: nextcloud — recreated, 4f2a1c07d9e3 → 9b7e03aa51c8,
+                nextcloud:28 → nextcloud:29
+              </p>
+              <p>Elsewhere:</p>
+              <p>• new: redis-cache — now running</p>
+              <p className="mt-2 italic text-[#a7b4c0]">
+                No snapshot was taken after this incident, so these changes run
+                from the snapshot before it to the current state, read now — not
+                to the moment of the incident. A change listed here may have come
+                after the incident, including whatever fixed it.
+              </p>
+              <Buttons
+                labels={["Restart", "Logs", "Dismiss"]}
+                pressed={step === 2 ? "Restart" : undefined}
+              />
+            </Message>
+          )}
+          {step >= 3 && (
+            <Message key="proposal" time="3:11 AM">
+              <p>
+                🛠 <b>Approve docker_restart?</b>
+              </p>
+              <pre className="font-mono text-[12px] text-[#9fd0f5]">
+                {'docker_restart\n  name = "nextcloud"'}
+              </pre>
+              <p>
+                Risk: <b>write</b>
+              </p>
+              <p>
+                Asked by <b>Alice (@alice)</b> with the Restart button on the alert
+                for nextcloud.
+              </p>
+              <p className="italic">Only they can answer, within 5 minutes.</p>
+              {step >= 5 ? (
+                <p className="mt-2">
+                  Approved by <b>Alice (@alice)</b>.
+                  <br />✅ Restarted <b>nextcloud</b>.
+                </p>
+              ) : (
+                <Buttons
+                  labels={["Approve", "Decline"]}
+                  pressed={step === 4 ? "Approve" : undefined}
+                />
+              )}
+            </Message>
+          )}
         </AnimatePresence>
       </div>
     </div>
