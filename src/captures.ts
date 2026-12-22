@@ -1,10 +1,13 @@
-// What HomeButler v1.15.0 printed. Every piece of sample output on the page is
-// in this file, and nowhere else. To change a word, run the product again and
-// copy what it says:
+// What HomeButler printed. Every piece of sample output on the page is in this
+// file, and nowhere else. To change a word, run the product again and copy what
+// it says.
+//
+// From v1.15.0, and the code behind them is the same in 1.16.0:
 //
 //   report    homebutler serve --demo, the "What changed" card on the Report
 //             tab. Its suggested actions are left out, and so is its button.
-//   drill     homebutler serve --demo --token <any>, Backup tab, Run drill.
+//   drill     homebutler serve --demo --token <any>, Backup tab, Run drill. The
+//             hint is the 1.16.0 wording, from BackupCard.svelte.
 //   answers   homebutler mcp --demo --max-risk <level>, calling the tool named.
 //   actions   homebutler mcp --demo, the actions_history tool, in the words
 //             printActions (cmd/actions.go) gives the same records, in UTC.
@@ -13,9 +16,16 @@
 //             outcomeText), with the person named Alice. The alert's comparison
 //             window, the changes to other things and its closing note are left
 //             out, and the page says so.
-//   restore   The one thing here that is put together, not printed: the demo
-//             restores nothing. A kept volume is named <volume>.before-restore-
-//             <time>-<id> (internal/backup/restore_volume.go).
+//
+// From a build of main before 1.16.0 on a Raspberry Pi, with a real
+// Vaultwarden. Take these again from the release:
+//
+//   undone    homebutler update vaultwarden --undo, after an update from 1.32.7
+//             to 1.38.0 that was killed while it checked the new version.
+//   updated   homebutler update vaultwarden, run again after that. Of both, the
+//             progress, the image digests and the paths are left out, and the
+//             page says so.
+//   backup    homebutler backup --to /bk1, before the updates. Complete.
 
 export const report = {
   window: "compared with the snapshot from 6 hours ago",
@@ -62,12 +72,33 @@ export const drill = {
   title: "3 of 3 apps came back from the Dec 22, 14:59 archive",
   apps: ["vaultwarden", "gitea", "uptime-kuma"],
   checks: "1240 files read back · booted in 4s · answered 200",
-  hint: "A pass means the archive is not corrupt and the app starts on it, not that every row is there. The copy that ran is removed either way.",
+  hint: "A pass means the archive is not corrupt, the app starts on it, and any SQLite database in it is sound unless a note says it was not checked. It does not mean that every row is there. The copy that ran is removed either way.",
 };
 
-export const restore = {
-  volume: "vaultwarden_data",
-  kept: "vaultwarden_data.before-restore-20261222-174210-3f9c",
+export const undone = {
+  command: "homebutler update vaultwarden --undo",
+  output: `Putting the old version and its data back...
+⚠️  vaultwarden was not updated. The old version runs again, on the data from before.
+    runs 1.32.7
+    new  1.38.0`,
+};
+
+export const updated = {
+  command: "homebutler update vaultwarden",
+  output: `✅ vaultwarden was updated.
+    was 1.32.7
+    now 1.38.0
+  It was down for 4s.
+  It answers its health check. That does not show that everything in it works, so have a look.`,
+};
+
+export const backup = {
+  command: "homebutler backup --to /bk1",
+  output: `Backup complete: /bk1/backup_2026-12-22_123141.976.tar.gz
+  Services: vaultwarden
+  Volumes:  1
+  Size:     9.7 KB
+  Paused:   vaultwarden for 0.1s`,
 };
 
 // One call at each level of --max-risk, and what came back.

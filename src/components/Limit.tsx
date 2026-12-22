@@ -8,12 +8,15 @@ type Level = keyof typeof answers;
 const LEVELS: { id: Level; label: string; text: string }[] = [
   { id: "read", label: "Read", text: "It can look. It cannot change anything." },
   { id: "write", label: "Write", text: "It can also do what you could undo, such as a restart." },
-  { id: "destructive", label: "Everything", text: "It can also stop services and delete data. The default." },
+  { id: "destructive", label: "Everything", text: "It can also update apps and delete data. The default." },
 ];
 
 // Examples of each class, not the whole list, so nothing has to be counted.
 // Checked against tools/list at each level. report is classed write, because
 // it saves a snapshot; at read it is still offered and saves nothing.
+// install_update is classed destructive, and below that it is offered too, but
+// only says whether there is an update. That is why the text above the list
+// speaks of what an agent can do and not of which tools it sees.
 const TOOLS = [
   { label: "See what changed", tool: "report", from: 0 },
   { label: "Read container logs", tool: "docker_logs", from: 0 },
@@ -29,10 +32,10 @@ export default function Limit() {
   const answer = answers[level];
 
   return (
-    <section aria-labelledby="agent">
+    <section className="alt" aria-labelledby="agent">
       <div className="wrap">
         <Ask id="agent" q="What can an agent do?" a="You set the limit.">
-          An AI agent gets named tools instead of a shell, and none above the level you pick.
+          An AI agent gets named tools instead of a shell, and can do nothing with them above the level you pick.
         </Ask>
         <div className="tile limit">
           <div className="limit-set">

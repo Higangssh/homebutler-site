@@ -3,10 +3,10 @@ import { Ask } from "./ui";
 
 export default function Record() {
   return (
-    <section className="alt" aria-labelledby="record">
+    <section aria-labelledby="record">
       <div className="wrap">
         <Ask id="record" q="What did it do?" a="It wrote it down.">
-          The restarts, backups and restores it ran are on a list, with where each request came from.
+          The restarts, updates, backups and restores it ran are on a list, with where each request came from.
         </Ask>
         <code className="term pill-term"><i aria-hidden="true">$ </i>homebutler actions</code>
         <ul className="records">

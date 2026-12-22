@@ -50,6 +50,13 @@ export function Segmented<Id extends string>({ name, legend, options, value, onC
   );
 }
 
+/** A command and what it printed, both from captures.ts. */
+export function Output({ command, output }: { command: string; output: string }) {
+  return (
+    <pre className="term output"><i aria-hidden="true">$ </i><b>{command}</b>{"\n"}{output}</pre>
+  );
+}
+
 export function Check() {
   return (
     <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
