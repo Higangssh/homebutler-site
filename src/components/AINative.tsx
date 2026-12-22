@@ -11,16 +11,39 @@ const MCP_CONFIG = `{
   "mcpServers": {
     "homebutler": {
       "command": "homebutler",
-      "args": ["mcp"]
+      "args": ["mcp", "--max-risk", "read"]
     }
   }
 }`;
 
-const AI_TOOLS = [
-  { name: "Claude", desc: "Desktop & API" },
-  { name: "ChatGPT", desc: "via MCP bridge" },
-  { name: "Cursor", desc: "IDE integration" },
-  { name: "Terminal", desc: "CLI & TUI" },
+// What the command prints for a record of these four, taken from v1.15.0.
+const ACTIONS_OUTPUT = `$ homebutler actions
+TIME                 ACTION          TARGET     RESULT  VIA
+2026-12-06 09:27:51  docker_stop     old-app    failed  mcp
+2026-12-06 04:02:09  docker_restart  gitea      ok      rule "web"
+2026-12-06 03:11:40  docker_restart  nextcloud  ok      chat
+2026-12-05 23:40:12  backup_create   -          ok      cli`;
+
+// The product's own words for these are in its README and in
+// docs/mcp-server.md, docs/docs/monitoring/chat.mdx and
+// docs/docs/cli/actions.mdx. Change them there first.
+const DELEGATION = [
+  {
+    title: "What it may do",
+    text: "Every tool is classed read, write or destructive, and --max-risk sets the highest one an agent is offered. Without it, every tool is offered. Over MCP homebutler does not ask first, so the class you set is the limit.",
+  },
+  {
+    title: "What waits for a person",
+    text: "In the Telegram chat, a model you choose answers from the same tools. Anything above read is a proposal of the exact call that runs only when you approve it. Something destructive asks twice.",
+  },
+  {
+    title: "What is written down",
+    text: "homebutler actions lists what homebutler did, how it ended, and which way it was asked for. A command an agent runs in a shell of its own is not in it.",
+  },
+  {
+    title: "What can be put back",
+    text: "backup drill boots an archive before you need it. A restore keeps the data it replaced until you delete it, unless you pass --no-keep.",
+  },
 ];
 
 export default function AINative() {
@@ -32,19 +55,20 @@ export default function AINative() {
             AI-Native
           </p>
           <h2 className="text-3xl md:text-5xl font-bold gradient-text mb-4">
-            Built for AI. From day one.
+            Hand over the work. <br className="md:hidden" />
+            Keep the last word.
           </h2>
           <p className="text-[#a1a1aa] text-lg max-w-2xl mx-auto">
-            Your AI assistant calls homebutler tools directly through MCP — after
-            homebutler has mapped what exists and what is exposed.
+            An agent gets typed tools, not a shell. How far it can go is yours to
+            set.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12 items-start">
-          {/* MCP config */}
-          <motion.div {...fadeUp}>
+          {/* MCP config. min-w-0, or the longest line widens the page on a phone */}
+          <motion.div {...fadeUp} className="min-w-0">
             <p className="text-sm font-medium text-[#a1a1aa] mb-3">
-              Add to your MCP config:
+              Add to your MCP config. This agent can look, not change:
             </p>
             <div className="terminal">
               <div className="terminal-header">
@@ -55,41 +79,36 @@ export default function AINative() {
                   mcp.json
                 </span>
               </div>
-              <pre className="terminal-body !min-h-0 text-sm">
+              <pre className="terminal-body !min-h-0 text-sm whitespace-pre-wrap">
                 <code className="text-[#e5e7eb]">{MCP_CONFIG}</code>
               </pre>
             </div>
+            <p className="mt-4 text-sm text-[#a1a1aa] leading-relaxed">
+              Works with Claude Desktop, ChatGPT, Cursor, Windsurf, and any MCP
+              client. Read mode stops changes, not reading: logs and container
+              details are still visible to the agent.
+            </p>
+            <pre className="terminal terminal-body !min-h-0 !p-4 !text-xs mt-4 overflow-x-auto">
+              <code className="text-[#e5e7eb]">{ACTIONS_OUTPUT}</code>
+            </pre>
           </motion.div>
 
-          {/* Works with */}
-          <motion.div {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }}>
-            <p className="text-sm font-medium text-[#a1a1aa] mb-3">
-              Works with:
-            </p>
-            <div className="grid grid-cols-2 gap-3">
-              {AI_TOOLS.map((tool) => (
-                <div
-                  key={tool.name}
-                  className="bg-[#18181b] border border-[#27272a] rounded-lg p-4 hover:border-[#3f3f46] transition-colors"
-                >
-                  <p className="text-[#fafafa] font-medium mb-1">
-                    {tool.name}
-                  </p>
-                  <p className="text-xs text-[#52525b]">{tool.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 bg-[#18181b] border border-[#27272a] rounded-lg p-5">
-              <p className="text-sm text-[#a1a1aa] leading-relaxed">
-                <span className="text-[#fafafa] font-medium">
-                  Commands, not a shell
-                </span>{" "}
-                — an agent gets the same report as typed JSON, kind, target and
-                detail rather than a sentence to parse, and every tool is
-                classed read, write or destructive.
-              </p>
-            </div>
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="space-y-3"
+          >
+            {DELEGATION.map((card) => (
+              <div
+                key={card.title}
+                className="bg-[#18181b] border border-[#27272a] rounded-lg p-4"
+              >
+                <p className="text-[#fafafa] font-medium mb-1">{card.title}</p>
+                <p className="text-sm text-[#a1a1aa] leading-relaxed">
+                  {card.text}
+                </p>
+              </div>
+            ))}
           </motion.div>
         </div>
       </div>
