@@ -1,13 +1,22 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { alert, proposal } from "../captures";
 
 type Answer = "approved" | "declined";
 
-/** The alert, and the proposal the Restart button opens. Approve and Decline
-    work, and do what the bot does: the outcome goes under the proposal, and the
+type Question = {
+  title: string;
+  call: string;
+  details: string[];
+  /** Said for as long as it can be answered. */
+  open?: string;
+  approved: string[];
+  declined: string[];
+};
+
+/** A question of the bot's, under whatever came before it. Approve and Decline
+    work, and do what the bot does: the outcome goes under the question, and the
     buttons go away. Reset is this page's own. */
-export default function Chat() {
+export default function Chat({ question, children }: { question: Question; children?: ReactNode }) {
   const [answer, setAnswer] = useState<Answer | null>(null);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -26,24 +35,14 @@ export default function Chat() {
         {answer && <button ref={button} className="btn quiet" onClick={() => reply(null)}>Reset</button>}
       </div>
 
-      <div className="bubble">
-        <p><b>{alert.title}</b><small>{alert.when}</small></p>
-        <p>
-          {alert.facts.map(([name, value]) => (
-            <span key={name}><b>{name}</b> {value}</span>
-          ))}
-        </p>
-        <p>
-          <b>{alert.changesTitle}</b>
-          {alert.changes.map((line) => <span key={line}>{line}</span>)}
-        </p>
-      </div>
+      {children}
 
       <div className="bubble" aria-live="polite">
-        <p><b>{proposal.title}</b></p>
-        <pre>{proposal.call}</pre>
-        <p>{proposal.details.map((line) => <span key={line}>{line}</span>)}</p>
-        {answer && <p className="outcome">{proposal[answer].map((line) => <span key={line}>{line}</span>)}</p>}
+        <p><b>{question.title}</b></p>
+        <pre>{question.call}</pre>
+        <p>{question.details.map((line) => <span key={line}>{line}</span>)}</p>
+        {!answer && question.open && <p>{question.open}</p>}
+        {answer && <p className="outcome">{question[answer].map((line) => <span key={line}>{line}</span>)}</p>}
       </div>
 
       {!answer && (

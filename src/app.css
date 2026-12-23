@@ -279,6 +279,15 @@ section[aria-labelledby='crash'] .butler { margin: 0 auto calc(var(--butler) * -
 .tools [data-offered='true'] .what { color: var(--text); }
 .tools [data-offered='true'] .mark { background: var(--accent-weak); }
 
+/* The question lies on the tile itself. Its last line goes with the buttons, so
+   the outcome is as tall as both. */
+.asks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 16px; }
+.asks > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: center; justify-items: start; }
+.asks h3 + p { color: var(--text-2); }
+.asks > div > .btn { max-width: 100%; padding-block: 8px; white-space: normal; }
+.asks .chat { width: auto; margin: 0; padding: 0; background: none; }
+.asks .outcome { min-height: calc(2lh + 56px); }
+
 /* ---- The record --------------------------------------------------------- */
 
 .pill-term { width: max-content; max-width: 100%; padding: 12px 18px; }
@@ -354,6 +363,7 @@ footer .links { flex-wrap: wrap; margin: 0 -7px; }
   .limits { grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
 
   .limit { gap: 24px; }
+  .asks .outcome { min-height: calc(1lh + 56px); }
   .tools { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
   .limit-set p:not(.fine) { min-height: 0; }
   .answer { min-height: calc(3lh + 32px); }
@@ -396,6 +406,7 @@ footer .links { flex-wrap: wrap; margin: 0 -7px; }
   .limit { grid-template: auto 1fr / 1fr 1fr; gap: 14px 48px; }
   .tools { display: block; grid-area: 1 / 2 / 3; }
   .answer { min-height: calc(4lh + 32px); }
+  .asks { grid-template-columns: 1fr 420px; gap: 48px; }
 
   .get { padding-top: 80px; }
   .door { --butler: 412px; }
