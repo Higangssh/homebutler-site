@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { answers } from "../captures";
+import { answers, approval } from "../captures";
 import { DOCS } from "../links";
+import Chat from "./Chat";
 import { Ask, Check, Segmented } from "./ui";
 
 type Level = keyof typeof answers;
@@ -62,9 +63,20 @@ export default function Limit() {
             <code className="term"><i aria-hidden="true">$ </i>homebutler mcp --max-risk <b>{level}</b></code>
             <code className="term answer"><i>{answer.call}</i> {answer.text}</code>
             <p className="fine">
-              Over MCP HomeButler does not ask first: the level is the limit. What an agent reads can hold secrets, and an agent with a shell of its own is not limited.
+              What an agent reads can hold secrets.
             </p>
           </div>
+        </div>
+        <div className="tile asks">
+          <div>
+            <h3>And have it ask you first.</h3>
+            <p>Before an agent changes something, HomeButler can ask on your phone. Approve runs exactly that call, once. Looking needs no approval.</p>
+            <p className="fine">
+              Off until you set it up, with a Telegram bot of its own. Until then HomeButler asks nobody over MCP. The level above holds either way, and an agent with a shell of its own goes around both.
+            </p>
+            <a className="btn quiet" href={`${DOCS}/agents/phone-approval`}>Set up phone approval</a>
+          </div>
+          <Chat question={approval} />
         </div>
         <p className="more"><a className="btn quiet" href={`${DOCS}/agents/mcp-server`}>Connect your agent</a></p>
       </div>

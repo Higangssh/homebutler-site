@@ -10,6 +10,8 @@
 //   drill     homebutler serve --demo --token <any>, Backup tab, Run drill. The
 //             hint is the 1.16.0 wording, from BackupCard.svelte.
 //   answers   homebutler mcp --demo --max-risk <level>, calling the tool named.
+//             The demo says "stopped" for docker_stop. The "ok" is what a real
+//             one says.
 //   actions   homebutler mcp --demo, the actions_history tool, in the words
 //             printActions (cmd/actions.go) gives the same records, in UTC.
 //   alert     The Telegram bot's messages for the demo server's crash, from
@@ -27,6 +29,14 @@
 //             both, the progress, the image digests and the paths are left
 //             out, and the page says so.
 //   backup    homebutler backup --to /bk1, before the updates. Complete.
+//
+// From the code of v1.17.0, just before its release:
+//
+//   approval  homebutler mcp with an mcp.approval block, asked for
+//             docker_restart by a client that calls itself claude-code 2.1.0.
+//             Telegram and docker were stand-ins. The name of the machine and
+//             the times are changed. "Running now.", which the message says
+//             while the call runs, is left out.
 
 export const report = {
   window: "compared with the snapshot from 6 hours ago",
@@ -66,6 +76,20 @@ export const proposal = {
   ],
   approved: ["Approved by Alice.", "✅ Restarted nextcloud."],
   declined: ["🚫 Declined by Alice. Nothing was run."],
+};
+
+export const approval = {
+  title: "🤖 An agent asks to run docker_restart",
+  call: '  name = "nextcloud"',
+  details: [
+    "Restart a Docker container by name.",
+    "🖥 Runs on: homeserver",
+    "🟡 Risk: write",
+    '👤 Asked by: "claude-code 2.1.0" (not verified)',
+  ],
+  open: "⏳ Answer within 5 minutes, by 14:05 UTC.",
+  approved: ["✅ Approved 14:01 UTC. It ended: ok."],
+  declined: ["❌ Declined 14:01 UTC. Nothing was run."],
 };
 
 export const drill = {
@@ -115,7 +139,7 @@ export const answers = {
   },
   destructive: {
     call: "docker_stop",
-    text: '{"action":"stop","container":"nextcloud","status":"stopped"}',
+    text: '{"action":"stop","container":"nextcloud","status":"ok"}',
   },
 };
 
