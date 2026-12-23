@@ -19,14 +19,14 @@ export default function Update() {
           </article>
         </div>
         <ul className="limits">
+          <li><b>Worked, but worse?</b> <code>homebutler update &lt;app&gt; --revert</code> goes back to the old version and its data. It shows you what that would undo first.</li>
           <li><b>Only apps it installed</b> With <code>homebutler install</code>, on the same machine.</li>
           <li><b>Down for a while</b> The app is off while its data is copied.</li>
-          <li><b>Not a backup</b> The copy is on the same disk, and only stays until the next update.</li>
+          <li><b>Not a backup</b> The copy is on the same disk, and is replaced when the next version comes.</li>
         </ul>
         <p className="fine">
           A real Vaultwarden, with the output shortened. For the first one we damaged its data on purpose, so that the new
-          version could not start. After that half minute an update stays, and you would put the copy back by hand. What was saved in a version that
-          failed is kept in a folder, not in the app.
+          version could not start. Whichever way an app goes back, what was saved in the new version is kept in a folder, not in the app.
         </p>
       </div>
     </section>

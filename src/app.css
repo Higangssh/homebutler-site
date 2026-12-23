@@ -360,7 +360,7 @@ footer .links { flex-wrap: wrap; margin: 0 -7px; }
   .pair { grid-template-columns: 1fr 1fr; gap: 16px; }
   .even .output { flex: 1; }
   .output { padding-inline: 18px; font-size: 0.90625rem; }
-  .limits { grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+  .limits { grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 40px; }
 
   .limit { gap: 24px; }
   .asks .outcome { min-height: calc(1lh + 56px); }
