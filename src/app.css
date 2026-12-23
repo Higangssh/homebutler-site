@@ -254,6 +254,11 @@ section[aria-labelledby='crash'] .butler { margin: 0 auto calc(var(--butler) * -
 /* ---- Update --------------------------------------------------------------- */
 
 .pair .output { margin-top: 24px; }
+.part { max-width: 720px; margin-top: 72px; }
+.part h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; text-wrap: balance; }
+.part p { margin-top: 12px; color: var(--text-2); text-wrap: pretty; }
+.part + .pair { margin-top: 32px; }
+.pair + .fine { margin-top: 24px; }
 .limits { display: grid; gap: 20px; margin-top: 32px; }
 .limits li { color: var(--text-2); text-wrap: pretty; }
 .limits b { display: block; font-size: 1.1875rem; line-height: 1.4; letter-spacing: -0.02em; color: var(--text); }

@@ -40,6 +40,16 @@
 //             outcomeText), with the person named Alice. The alert's comparison
 //             window, the changes to other things and its closing note are left
 //             out, and the page says so.
+//
+// From the code of v1.19.0, just before its release, on a Raspberry Pi with a
+// real PostgreSQL whose folder was mounted one level too high, as the Compose
+// file in the docs of Nginx Proxy Manager had it for some months:
+//
+//   before    homebutler update recipes --check, before anything was changed.
+//   after     homebutler update recipes --check --since-backup, after docker
+//             compose pull, down and up. The table that was in the database was
+//             gone. Of both, the lists of images and data, the notes and the
+//             way back are left out, and the page says so.
 
 export const report = {
   window: "compared with the snapshot from 6 hours ago",
@@ -119,6 +129,22 @@ export const updated = {
     now 1.38.0
   It was down for 4s.
   It answers its health check. That does not show that everything in it works, so have a look.`,
+};
+
+export const before = {
+  command: "homebutler update recipes --check",
+  output: `⚠️  recipes: something is in the way of taking an update back.
+
+In the way of going back
+  • db keeps /var/lib/postgresql/data in a volume without a name, which a new container may not get`,
+};
+
+export const after = {
+  command: "homebutler update recipes --check --since-backup",
+  output: `⚠️  recipes: 1 thing to look at, compared with the backup of 2026-12-23 16:28 (just now).
+
+Look at this
+  • db has another volume without a name at /var/lib/postgresql/data than at the backup, so it may have started without its data.`,
 };
 
 export const backup = {
