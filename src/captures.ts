@@ -14,11 +14,6 @@
 //             one says.
 //   actions   homebutler mcp --demo, the actions_history tool, in the words
 //             printActions (cmd/actions.go) gives the same records, in UTC.
-//   alert     The Telegram bot's messages for the demo server's crash, from
-//   proposal  internal/chat's own test bot (alertText, proposalText and
-//             outcomeText), with the person named Alice. The alert's comparison
-//             window, the changes to other things and its closing note are left
-//             out, and the page says so.
 //
 // From v1.16.0 on a Raspberry Pi, with a real Vaultwarden:
 //
@@ -37,6 +32,14 @@
 //             Telegram and docker were stand-ins. The name of the machine and
 //             the times are changed. "Running now.", which the message says
 //             while the call runs, is left out.
+//
+// From the code of v1.18.0, just before its release:
+//
+//   alert     The Telegram bot's messages for the demo server's crash, from
+//   proposal  internal/chat's own test bot (alertText, proposalText and
+//             outcomeText), with the person named Alice. The alert's comparison
+//             window, the changes to other things and its closing note are left
+//             out, and the page says so.
 
 export const report = {
   window: "compared with the snapshot from 6 hours ago",
@@ -59,22 +62,22 @@ export const alert = {
   title: "🔴 nextcloud crashed",
   when: "docker · Thu 30 Apr 12:00 UTC",
   facts: [
-    ["Why:", "killed for running out of memory (oom, high confidence)"],
-    ["Exit code:", "137"],
+    ["🔎 Why:", "killed for running out of memory (oom, high confidence)"],
+    ["🔢 Exit code:", "137"],
   ],
-  changesTitle: "What changed around it",
+  changesTitle: "🔄 What changed around it",
   changes: ["To it:", "• image: nextcloud — nextcloud:28 → nextcloud:29"],
 };
 
 export const proposal = {
   title: "🛠 Approve docker_restart?",
-  call: 'docker_restart\n  name = "nextcloud"',
+  call: '  name = "nextcloud"',
   details: [
-    "Risk: write",
-    "Asked by Alice with the Restart button on the alert for nextcloud.",
-    "Only they can answer, within 5 minutes.",
+    "🟡 Risk: write",
+    "👤 Asked by: Alice with the Restart button on the alert for nextcloud",
   ],
-  approved: ["Approved by Alice.", "✅ Restarted nextcloud."],
+  open: "⏳ Only they can answer, within 5 minutes.",
+  approved: ["👍 Approved by Alice.", "✅ Restarted nextcloud."],
   declined: ["🚫 Declined by Alice. Nothing was run."],
 };
 
