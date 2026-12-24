@@ -23,7 +23,10 @@
 //   updated   homebutler update vaultwarden, the same update without that. Of
 //             both, the progress, the image digests and the paths are left
 //             out, and the page says so.
-//   backup    homebutler backup --to /bk1, before the updates. Complete.
+//
+// From v1.20.0 on the same Raspberry Pi, with a real Vaultwarden:
+//
+//   backup    homebutler backup --to /bk1. Complete.
 //
 // From the code of v1.17.0, just before its release:
 //
@@ -33,7 +36,8 @@
 //             the times are changed. "Running now.", which the message says
 //             while the call runs, is left out.
 //
-// From the code of v1.18.0, just before its release:
+// From the code of v1.18.0, just before its release, and the line that names the
+// machine from v1.20.0:
 //
 //   alert     The Telegram bot's messages for the demo server's crash, from
 //   proposal  internal/chat's own test bot (alertText, proposalText and
@@ -69,7 +73,7 @@ export const report = {
 };
 
 export const alert = {
-  title: "🔴 nextcloud crashed",
+  title: "🔴 homeserver: nextcloud crashed",
   when: "docker · Thu 30 Apr 12:00 UTC",
   facts: [
     ["🔎 Why:", "killed for running out of memory (oom, high confidence)"],
@@ -83,6 +87,7 @@ export const proposal = {
   title: "🛠 Approve docker_restart?",
   call: '  name = "nextcloud"',
   details: [
+    "🖥 Runs on: homeserver",
     "🟡 Risk: write",
     "👤 Asked by: Alice with the Restart button on the alert for nextcloud",
   ],
@@ -149,11 +154,12 @@ Look at this
 
 export const backup = {
   command: "homebutler backup --to /bk1",
-  output: `Backup complete: /bk1/backup_2026-12-22_152518.512.tar.gz
+  output: `Backup complete: /bk1/backup_2026-12-24_112355.180.tar.gz
   Services: vaultwarden
   Volumes:  1
-  Size:     9.0 KB
-  Paused:   vaultwarden for 0.1s`,
+  Size:     9.7 KB
+  Paused:   vaultwarden for 0.1s
+            Docker can call a container that was paused unhealthy until its next health check, a minute or so. That passes by itself.`,
 };
 
 // One call at each level of --max-risk, and what came back.
