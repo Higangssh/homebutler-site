@@ -144,11 +144,12 @@ export default function Install() {
             <span aria-live="polite">{copied ? "Copied" : "Copy the command"}</span>
           </button>
           <p className="fine next">{next}</p>
-          <p className="fine">One binary, no database. Nothing stays running on the servers it reaches over SSH.</p>
+          <p className="fine">One binary, no database, no account. It sends no telemetry, and opens no port until you start the dashboard. Nothing stays running on the servers it reaches over SSH.</p>
         </div>
         <p className="more">
           <a className="btn quiet" href={`${DOCS}/#what-it-does`}>Everything it does</a>
           <a className="btn quiet" href={`${DOCS}/installation`}>Other ways to install</a>
+          <a className="btn quiet" href={`${DOCS}/how-it-works#what-leaves-the-machine`}>What it sends, and to whom</a>
         </p>
       </div>
     </section>
