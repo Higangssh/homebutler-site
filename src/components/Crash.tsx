@@ -31,6 +31,9 @@ export default function Crash() {
           Shortened: the real alert also lists what changed elsewhere, names the two reports it compared, and says that a change may have come after the crash.
         </p>
         <p className="fine">
+          No internet at that moment? The alert is kept for up to 7 days, and arrives marked as late once the connection is back.
+        </p>
+        <p className="fine">
           It needs <code>homebutler watch start</code> running with crash notifications on, and the chat turned on with your own Telegram bot and user ID.
           The Restart button also needs <code>chat.max_risk: write</code>.
         </p>

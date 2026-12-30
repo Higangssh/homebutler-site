@@ -28,6 +28,12 @@
 //
 //   backup    homebutler backup --to /bk1. Complete.
 //
+// From the code of v1.21.0, just before its release, on the same Raspberry Pi:
+//
+//   overdue   What homebutler watch start sent when alert_after was 1h and the
+//             backup folder had been taken away. The time of the last backup in
+//             it was set by hand.
+//
 // From the code of v1.17.0, just before its release:
 //
 //   approval  homebutler mcp with an mcp.approval block, asked for
@@ -163,6 +169,11 @@ export const backup = {
 };
 
 // One call at each level of --max-risk, and what came back.
+export const overdue = {
+  title: "backup overdue",
+  text: "The last backup seen in /srv/backups was from Wed 30 Dec 07:00, 2h 8m ago. You asked to be told after 1h. /srv/backups is not there. If it is on another disk or a NAS, check that it is connected.",
+};
+
 export const answers = {
   read: {
     call: "docker_restart",
