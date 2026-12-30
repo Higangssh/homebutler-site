@@ -1,4 +1,5 @@
-import { backup, drill } from "../captures";
+import { backup, drill, overdue } from "../captures";
+import { DOCS } from "../links";
 import { Ask, Check, Output } from "./ui";
 
 export default function Backup() {
@@ -28,8 +29,28 @@ export default function Backup() {
             <p className="fine">What does not fit in the minute is copied while the app runs, and the backup names it.</p>
           </article>
         </div>
+        <div className="tile asks">
+          <div>
+            <h3>If the backups stop, you hear of it.</h3>
+            <p>HomeButler tells your phone when a backup failed, or when the newest one is too old because the job no longer runs or the drive is gone.</p>
+            <p className="fine">
+              Off until you say how old a backup may get, with <code>backup.alert_after</code>. It needs a notification channel, and <code>homebutler watch</code> running.
+            </p>
+            <a className="btn quiet" href={`${DOCS}/backups/scheduled`}>Schedule your backups</a>
+          </div>
+          <div className="card chat">
+            <div className="chat-top">
+              <img src="/images/butler-mark.webp" width="128" height="128" alt="" />
+              <span><b>HomeButler</b><small>a notification</small></span>
+            </div>
+            <div className="bubble">
+              <p><b>{overdue.title}</b></p>
+              <p>{overdue.text}</p>
+            </div>
+          </div>
+        </div>
         <p className="fine">
-          The drill is sample data. The backup is a real one, of a very small Vaultwarden. Drills are for the apps <code>homebutler install</code> offers.
+          The drill is sample data. The backup is a real one, of a very small Vaultwarden, and the message is from a test with the folder taken away. Drills are for the apps <code>homebutler install</code> offers.
           A restore keeps the data it replaced until you delete it.
         </p>
       </div>
